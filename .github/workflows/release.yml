@@ -1,0 +1,38 @@
+# Pushing a version tag such as v1.2.0 tests that version, builds it and publishes a GitHub release.
+# The notes come from CHANGELOG.md, and the zip holds the ready-built site.
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_SEND_TELEMETRY: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check the tag matches package.json
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then echo "::error::The tag is $GITHUB_REF_NAME but package.json says $version"; exit 1; fi
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - name: Zip the built site
+        run: cd .cloudflare/output/v1/workers/default/assets && zip -qr "$GITHUB_WORKSPACE/travel-map-animation-$GITHUB_REF_NAME.zip" .
+      - name: Take this version's notes from the changelog
+        run: |
+          awk -v head="## ${GITHUB_REF_NAME#v} " 'index($0, head) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then echo "::error::CHANGELOG.md has no notes for $GITHUB_REF_NAME"; exit 1; fi
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "travel-map-animation-$GITHUB_REF_NAME.zip" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md --generate-notes

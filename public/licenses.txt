@@ -5,18 +5,18 @@ work of others, listed here with their licences. The map and city data come from
 Earth (https://www.naturalearthdata.com/) and airport codes from OurAirports
 (https://ourairports.com/data/), both public domain.
 
-  three 0.160.1: MIT
-  topojson-client 3.1.0: ISC
-  mediabunny 1.66.8: MPL-2.0
-  @mediabunny/aac-encoder 1.66.8: MPL-2.0
+  three: MIT
+  topojson-client: ISC
+  mediabunny: MPL-2.0
+  @mediabunny/aac-encoder: MPL-2.0
   FFmpeg (inside @mediabunny/aac-encoder): LGPL-2.1-or-later
-  @fontsource/barlow 6.0.1: OFL-1.1
-  @fontsource/barlow-condensed 6.0.1: OFL-1.1
-  flag-icons 7.2.3: MIT
-  world-atlas 2.0.2: ISC
+  @fontsource/barlow: OFL-1.1
+  @fontsource/barlow-condensed: OFL-1.1
+  flag-icons: MIT
+  world-atlas: ISC
 
 ==============================================================================
-three 0.160.1
+three
 MIT
 https://threejs.org/
 ==============================================================================
@@ -44,7 +44,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ==============================================================================
-topojson-client 3.1.0
+topojson-client
 ISC
 https://github.com/topojson/topojson-client
 ==============================================================================
@@ -64,7 +64,7 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 ==============================================================================
-mediabunny 1.66.8
+mediabunny
 MPL-2.0
 Source code: https://github.com/Vanilagy/mediabunny
 ==============================================================================
@@ -444,12 +444,12 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 
 ==============================================================================
-@mediabunny/aac-encoder 1.66.8
+@mediabunny/aac-encoder
 MPL-2.0
 Source code: https://github.com/Vanilagy/mediabunny. Contains FFmpeg, see the next entry.
 ==============================================================================
 
-Same licence text as mediabunny 1.66.8, above.
+Same licence text as mediabunny, above.
 
 ==============================================================================
 FFmpeg (inside @mediabunny/aac-encoder)
@@ -961,7 +961,7 @@ necessary.  Here is a sample; alter the names:
 That's all there is to it!
 
 ==============================================================================
-@fontsource/barlow 6.0.1
+@fontsource/barlow
 OFL-1.1
 Barlow, https://github.com/jpt/barlow
 ==============================================================================
@@ -1061,15 +1061,15 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ==============================================================================
-@fontsource/barlow-condensed 6.0.1
+@fontsource/barlow-condensed
 OFL-1.1
 Barlow Condensed, https://github.com/jpt/barlow
 ==============================================================================
 
-Same licence text as @fontsource/barlow 6.0.1, above.
+Same licence text as @fontsource/barlow, above.
 
 ==============================================================================
-flag-icons 7.2.3
+flag-icons
 MIT
 The country flags, https://github.com/lipis/flag-icons
 ==============================================================================
@@ -1097,7 +1097,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-world-atlas 2.0.2
+world-atlas
 ISC
 The country shapes, https://github.com/topojson/world-atlas
 ==============================================================================

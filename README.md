@@ -56,7 +56,7 @@ To update your site later, change the code and run `npm run deploy` again.
 
 ### Host it somewhere else
 
-Run `npm run build`, then upload everything in `.cloudflare/output/v1/workers/default/assets` to any static web host. It must be served over HTTPS and from the root of a domain, not from a subfolder. The `_headers` file there sets security headers on Cloudflare; other hosts may need their own version.
+Download the zip from the [latest release](https://github.com/visernchua/travel-map-animation/releases/latest), unzip it, and upload everything inside to any static web host. You don't need Node.js for this. To build it yourself instead, run `npm run build` and use the files in `.cloudflare/output/v1/workers/default/assets`. It must be served over HTTPS and from the root of a domain, not from a subfolder. The `_headers` file sets security headers on Cloudflare; other hosts may need their own version.
 
 ### If something goes wrong
 
@@ -81,7 +81,7 @@ This starts the app on your computer and prints its address. It reloads as you e
 | `npm test` | Runs the tests |
 | `npm run check` | Builds the app and checks the deploy without uploading anything |
 | `npm run deploy` | Builds the app and puts it online |
-| `npm run licenses` | Updates `public/licenses.txt` after a library changes |
+| `npm run licenses` | Updates `public/licenses.txt` after you add or remove a library |
 
 | File | What it does |
 | --- | --- |
@@ -94,6 +94,20 @@ This starts the app on your computer and prints its address. It reloads as you e
 | `src/photos.js`, `src/store.js` | Photos on the map, and keeping them in the browser |
 | `src/sound.js`, `src/music.js`, `src/mix.js` | Travel sounds, built-in tunes, and mixing them |
 | `src/exporter.js` | Frame-by-frame MP4 export |
+
+GitHub runs the tests on every push and pull request.
+
+### Make a release
+
+1. In [CHANGELOG.md](CHANGELOG.md), add a heading for the new version, such as `## 1.1.0 (2027-01-15)`, and list what changed. Commit it.
+2. Raise the version to match, using `patch` for a fix, `minor` for a feature or `major` for a change that needs action from people running their own copy. Then push:
+
+   ```bash
+   npm version minor
+   git push --follow-tags
+   ```
+
+GitHub then tests that version and publishes the release, with your notes and a zip of the built site. It stops if the tests fail or the changelog has no notes for the version.
 
 ## Good to know
 

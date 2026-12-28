@@ -1,0 +1,18 @@
+# Once a month, GitHub proposes library updates as pull requests. Nothing changes until one is merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      small-updates:
+        update-types: [minor, patch]
+    ignore:
+      # New three.js versions can change how the globe looks, which the tests can't see. Update it by hand and compare a video.
+      - dependency-name: three
+        update-types: ["version-update:semver-minor"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

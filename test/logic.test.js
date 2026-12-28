@@ -49,8 +49,8 @@ describe('paths', () => {
   test('ends exactly at the cities', () => { const r = find('ship', C('Singapore'), C('Tokyo')), t = C('Tokyo'), z = r.pts.at(-1); assert.ok(Math.abs(Math.asin(z[1]) * 180 / Math.PI - t.lat) < 1e-6); });
 });
 test('counts by mode', () => assert.equal(tallyModes(['plane', 'train', 'plane']), '2 flights, 1 train ride'));
-test('every library the app ships is credited, at its current version', () => {
+test('every library the app ships is credited', () => {
   const root = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8'), texts = root('public/licenses.txt'), credits = root('CREDITS.md');
-  for (const n of Object.keys(JSON.parse(root('package.json')).dependencies)) { const { version } = JSON.parse(root(`node_modules/${n}/package.json`)); assert.ok(texts.includes(`${n} ${version}`), `${n} ${version} is missing: run npm run licenses`); }
+  for (const n of Object.keys(JSON.parse(root('package.json')).dependencies)) assert.ok(texts.includes(`\n${n}\n`), `${n} is missing: run npm run licenses, and add it to CREDITS.md`);
   for (const n of ['three.js', 'topojson-client', 'Mediabunny', 'FFmpeg', 'Barlow', 'flag-icons', 'Natural Earth', 'OurAirports']) assert.ok(credits.includes(n), n);
 });
