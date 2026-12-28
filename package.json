@@ -1,0 +1,37 @@
+{
+  "name": "travel-map-animation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn a list of cities into a 3D travel map video, in the browser.",
+  "license": "MIT",
+  "homepage": "https://travel-map-animation.vs-ai-tech.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/visernchua/travel-map-animation.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "check": "cf deploy --dry-run",
+    "deploy": "cf deploy",
+    "test": "node --test test/*.test.js",
+    "licenses": "node tools/licenses.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@mediabunny/aac-encoder": "^1.66.8",
+    "mediabunny": "^1.66.8",
+    "three": "^0.160.1",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "cf": "^1.4.0",
+    "vite": "^8.4.6"
+  }
+}
