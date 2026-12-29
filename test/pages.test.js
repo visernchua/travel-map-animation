@@ -19,8 +19,9 @@ describe('the pages', () => {
     }
   });
   test('are all built, and load only files that exist here', () => {
-    const config = read('vite.config.js'); for (const p of PAGES) { assert.ok(config.includes(`"${p}"`), `${p} is not in vite.config.js`); for (const [, f] of html[p].matchAll(/(?:src|href)="\/(src\/[^"]+)"/g)) assert.ok(existsSync(file(f)), f); assert.doesNotMatch(html[p], /<script(?![^>]*src=)|(?:src|href)="https?:/, `${p}: the security rules block inline scripts and other sites`); }
+    const config = read('vite.config.js'); for (const p of PAGES) { assert.ok(config.includes(`"${p}"`), `${p} is not in vite.config.js`); for (const [, f] of html[p].matchAll(/(?:src|href)="\/(src\/[^"]+)"/g)) assert.ok(existsSync(file(f)), f); assert.doesNotMatch(html[p], /<script(?![^>]*src=)|<(?:script|link|img)[^>]*(?:src|href)="https?:/, `${p}: the security rules block inline scripts and other sites`); }
   });
+  test('all link to the code on GitHub', () => { const url = JSON.parse(read('package.json')).repository.url.replace(/^git\+|\.git$/g, ''); for (const p of PAGES) assert.ok(html[p].includes(`<a class="repo" href="${url}" target="_blank" rel="noopener">`), p); });
 });
 
 describe('year in travel', () => {

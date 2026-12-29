@@ -10,6 +10,7 @@ const items = [
   lib('@fontsource-variable/archivo', 'Archivo, on the page Two paths meet'), lib('@fontsource/caprasimo', 'Caprasimo, on the page Life map'), lib('@fontsource/shantell-sans', 'Shantell Sans, on the page Life map'),
   lib('@fontsource/eb-garamond', 'EB Garamond, on the page Explorer map'), lib('@fontsource/im-fell-dw-pica-sc', 'IM Fell DW Pica SC, on the page Explorer map'), lib('@fontsource/im-fell-double-pica', 'IM Fell Double Pica, on the page Explorer map'), lib('@fontsource/im-fell-english', 'IM Fell English, on the page Explorer map'), lib('@fontsource/jacques-francois-shadow', 'Jacques Francois Shadow, on the page Explorer map'),
   { title: 'flag-icons', licence: 'MIT', note: 'The country flags, https://github.com/lipis/flag-icons', text: read('licenses/flag-icons.txt') },
+  { title: 'Octicons', licence: 'MIT', note: 'The GitHub icon, https://github.com/primer/octicons', text: read('licenses/octicons.txt') },
   { title: 'world-atlas', licence: 'ISC', note: 'The country shapes, https://github.com/topojson/world-atlas', text: read('licenses/world-atlas.txt') },
 ];
 const line = '='.repeat(78), same = new Map(), head = `VS Travel Animation: credits and licences

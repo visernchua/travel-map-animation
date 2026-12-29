@@ -10,6 +10,7 @@ This project's own code is under the [MIT licence](LICENSE). It is built on the 
 | Cities | [Natural Earth](https://www.naturalearthdata.com/) populated places | Public domain |
 | Airport codes, and smaller places with an airport | [OurAirports](https://ourairports.com/data/) | Public domain |
 | Country flags | [flag-icons](https://github.com/lipis/flag-icons) | MIT |
+| GitHub icon | [Octicons](https://github.com/primer/octicons) | MIT |
 | Lettering on every page | [Barlow and Barlow Condensed](https://github.com/jpt/barlow), packaged by [Fontsource](https://fontsource.org/) | SIL Open Font License 1.1 |
 | Lettering on Two paths meet | [Archivo](https://fonts.google.com/specimen/Archivo), packaged by Fontsource | SIL Open Font License 1.1 |
 | Lettering on Life map | [Caprasimo](https://fonts.google.com/specimen/Caprasimo) and [Shantell Sans](https://fonts.google.com/specimen/Shantell+Sans), packaged by Fontsource | SIL Open Font License 1.1 |

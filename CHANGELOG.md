@@ -2,6 +2,10 @@
 
 What changed in each version. Versions follow [Semantic Versioning](https://semver.org/): fixes raise the last number, new features the middle one, and big steps, or changes that need action from people running their own copy, raise the first.
 
+## 2.0.1 (2026-12-29)
+
+- Every page now links to the project on GitHub, at the top right.
+
 ## 2.0.0 (2026-12-29)
 
 A new name, **VS Travel Animation**, and five new kinds of video. What you made in version 1 still opens.
