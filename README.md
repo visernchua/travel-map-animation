@@ -20,10 +20,11 @@ Turn your trips into animated map videos. Fly, take the train, drive or sail bet
 - **Easy to fill in:** search by city or airport code. On One trip, Year in travel and Explorer map you can also type a whole trip, such as "Tokyo then train to Osaka".
 - **Ready to post:** wide, tall or square, up to 4K, with travel sounds and three built-in tunes or your own music.
 - **Private:** everything runs in the browser. Photos, music and videos are never uploaded.
+- **End card:** videos close with a short "Made with" card, which you can turn off.
 
 ## Deploy your own copy
 
-You need a free [Cloudflare account](https://dash.cloudflare.com/sign-up). The app is only static files, which Cloudflare serves for free. There is no server, database, API key or other setting to fill in.
+You need a free [Cloudflare account](https://dash.cloudflare.com/sign-up). The app is only static files, which Cloudflare serves for free. There is no server, database, API key or other setting you need.
 
 ### Option 1: one click
 
@@ -64,6 +65,22 @@ To update your site later, change the code and run `npm run deploy` again.
 - **Another name:** edit `name` in [`cloudflare.config.ts`](cloudflare.config.ts), then deploy. If you have already deployed, this makes a second site, so delete the old one in the Cloudflare dashboard.
 - **Your own domain:** in the [Cloudflare dashboard](https://dash.cloudflare.com/), open **Workers & Pages**, choose your site, then **Settings > Domains & Routes > Add**. The domain must already be in your Cloudflare account.
 
+### Count visits (optional)
+
+You can keep a private count of how many visits your site gets and how many videos people finish. It is off by default. To turn it on, make a file named `.env` next to `package.json` with this line, then deploy:
+
+```
+COUNT_VISITS=true
+```
+
+Cloudflare then makes a small database in your own account, and the site says on every page that it counts. To see the numbers:
+
+```bash
+npm run stats
+```
+
+It stores one total for each day, page and event, such as "29 December, Life map, video made: 12". It uses no cookies and never stores who someone is, where they are or anything from their trip. It skips people whose browser asks not to be tracked. If you deployed with the button, add `COUNT_VISITS` as a build variable in the Cloudflare dashboard instead.
+
 ### Host it somewhere else
 
 Download the zip from the [latest release](https://github.com/visernchua/travel-map-animation/releases/latest), unzip it, and upload everything inside to any static web host. You don't need Node.js for this. To build it yourself instead, run `npm run build` and use the files in `.cloudflare/output/v1/workers/default/assets`. It must be served over HTTPS and from the root of a domain, not from a subfolder. The `_headers` file sets security headers on Cloudflare; other hosts may need their own version.
@@ -91,6 +108,7 @@ This starts the app on your computer and prints its address. It reloads as you e
 | `npm test` | Runs the tests |
 | `npm run check` | Builds the app and checks the deploy without uploading anything |
 | `npm run deploy` | Builds the app and puts it online |
+| `npm run stats` | Shows your visit count, if you turned it on |
 | `npm run licenses` | Updates `public/licenses.txt` after you add or remove a library |
 
 | File | What it does |
@@ -105,7 +123,8 @@ This starts the app on your computer and prints its address. It reloads as you e
 | `src/places.js` | City search, and reading a trip from a sentence |
 | `src/photos.js`, `src/store.js` | Photos on the map, and keeping them in the browser |
 | `src/sound.js`, `src/music.js`, `src/mix.js` | Travel sounds, built-in tunes, and mixing them |
-| `src/exporter.js` | Frame-by-frame MP4 export |
+| `src/exporter.js`, `src/endcard.js` | Frame-by-frame MP4 export, and the card at the end |
+| `src/count.js`, `worker/count.js`, `tools/stats.mjs` | The optional visit count: what the pages send, what is stored, and the report |
 
 To add a page, copy one of the five, then list it in `vite.config.js` and in the menu of every page. The tests check that you did.
 

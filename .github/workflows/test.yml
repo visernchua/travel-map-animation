@@ -23,3 +23,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check
+      - name: Check it also builds with the visit count on
+        run: npm run check
+        env:
+          COUNT_VISITS: "true"

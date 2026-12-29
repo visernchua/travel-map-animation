@@ -2,6 +2,12 @@
 
 What changed in each version. Versions follow [Semantic Versioning](https://semver.org/): fixes raise the last number, new features the middle one, and big steps, or changes that need action from people running their own copy, raise the first.
 
+## 2.1.0 (unreleased)
+
+- Videos now end with a short card, "Made with VS Travel Animation", in the colours of the film. A tick box above **Export MP4** turns it off.
+- If you run your own copy, you can keep a private count of visits and finished videos. It is off unless you turn it on.
+- Fixed: on One trip, clicking the timeline during playback now jumps to that moment. It used to only pause.
+
 ## 2.0.1 (2026-12-29)
 
 - Every page now links to the project on GitHub, at the top right.

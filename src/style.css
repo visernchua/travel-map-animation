@@ -95,6 +95,7 @@ button:disabled,input:disabled{opacity:.5;cursor:default}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
 .seg button{padding:0 6px}
 .checks{display:grid;margin-top:10px}
+.card{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0 0;cursor:pointer}
 .checks label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;cursor:pointer}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--go);margin:0}
 

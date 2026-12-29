@@ -8,6 +8,8 @@
    ready     called once the globe and cities are loaded; draw the fields, set up the film, then call shell.refresh()
    name      () => words for the file name
    Set shell.onChange to redo the film when a shared setting changes, and shell.onStale for changes made during an export. */
+import { count, counting } from './count.js';
+import { CARD, drawEndCard } from './endcard.js';
 import { canExport, exportVideo } from './exporter.js';
 import { G, init } from './globe.js';
 import { connect, renderMix } from './mix.js';
@@ -27,7 +29,7 @@ export function segs(id, list, onPick) {
 export const setSeg = (id, value) => { for (const b of $(id).children) { const on = b.value === value; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; } };
 
 const ASPECTS = [['16:9', 'Wide 16:9', 16 / 9], ['9:16', 'Tall 9:16', 9 / 16], ['1:1', 'Square', 1]];
-const SHARED = { aspect: '16:9', length: 20, auto: true, travelVol: 60, music: 'sunrise', musicVol: 50, musicStart: 0, songName: '', res: '1080', fps: '30' };
+const SHARED = { aspect: '16:9', length: 20, auto: true, travelVol: 60, music: 'sunrise', musicVol: 50, musicStart: 0, songName: '', endCard: true, res: '1080', fps: '30' };
 const COMMON = `
 <fieldset><legend>Shot</legend>
   <span class="lab" id="aspL">Frame</span><div class="seg" id="aspect" role="radiogroup" aria-labelledby="aspL"></div>
@@ -41,9 +43,11 @@ const COMMON = `
 </fieldset>
 <fieldset class="export"><legend>Export</legend>
   <div class="pair"><div><label for="res">Size</label><select id="res"><option value="720">720p</option><option value="1080">1080p</option><option value="2160">4K</option></select></div><div><label for="fps">Frame rate</label><select id="fps"><option>30</option><option>60</option></select></div></div>
+  <label class="card"><input type="checkbox" id="endCard"> End card: “Made with VS Travel Animation”</label>
   <button type="button" id="export" class="go" disabled>Export MP4</button>
   <p class="hint" id="exportInfo" role="status"></p>
   <p class="hint">What you enter, your music and the video stay on this device.</p>
+  ${counting ? '<p class="hint">This site counts visits and finished videos, but never who you are or what is in them.</p>' : ''}
   <p class="hint"><a href="/licenses.txt">Credits and licences</a></p>
 </fieldset>`;
 const STAGE = `
@@ -61,6 +65,10 @@ export async function boot({ key, film, defaults = {}, ready, name = () => key }
 
   if (import.meta.env?.DEV) globalThis.lab = shell; // for trying things out in the console while developing
 
+  // What is played and exported: the film, then the end card if it is wanted.
+  const total = () => film.duration + (st.endCard ? CARD : 0), colours = () => film.page?.(film.duration) ?? (s => ({ bg: s.getPropertyValue('--stage').trim(), ink: s.getPropertyValue('--stageInk').trim() }))(getComputedStyle(document.documentElement));
+  const frame = (x, c) => { film.render(Math.min(x, film.duration), c); if (x > film.duration) drawEndCard(c, x - film.duration, colours()); };
+
   /* ---------- sound ---------- */
   let actx = null, live = null, turn = 0, later = 0, soundKey = '', soundJob = null;
   // Travel sounds, plus film.timing.pings [{ t, step }]: soft bells, higher for a higher step, in a scale that suits all three tunes.
@@ -72,11 +80,11 @@ export async function boot({ key, film, defaults = {}, ready, name = () => key }
       return b;
     })().catch(e => { console.warn(e); soundKey = ''; return null; });
   }
-  const parts = async () => ({ travel: await travel(), music: st.music === 'own' ? song : st.music === 'none' ? null : tune(st.music), start: st.music === 'own' ? st.musicStart : 0, T: film.duration, travelVol: st.travelVol / 100, musicVol: st.musicVol / 100 });
+  const parts = async () => ({ travel: await travel(), music: st.music === 'own' ? song : st.music === 'none' ? null : tune(st.music), start: st.music === 'own' ? st.musicStart : 0, T: total(), travelVol: st.travelVol / 100, musicVol: st.musicVol / 100 });
   const hush = () => { turn++; live?.stop(); live = null; }, again = () => { clearTimeout(later); later = setTimeout(hear, 220); };
   async function hear() { // browsers allow sound only after a click or key press; until then the preview is silent
     hush(); if (!playing || job || !(navigator.userActivation?.hasBeenActive ?? true)) return; const me = turn;
-    try { actx ??= new AudioContext(); actx.resume(); const p = await parts(); if (me !== turn || !playing || job || !p.travel && !p.music) return; live = { ...connect(actx, { ...p, from: Math.min(t, film.duration) }), from: t, at: actx.currentTime }; } catch (e) { console.warn(e); }
+    try { actx ??= new AudioContext(); actx.resume(); const p = await parts(); if (me !== turn || !playing || job || !p.travel && !p.music) return; live = { ...connect(actx, { ...p, from: Math.min(t, total()) }), from: t, at: actx.currentTime }; } catch (e) { console.warn(e); }
   }
   for (const x of ['pointerup', 'keyup']) addEventListener(x, () => { if (playing && !live && !job) again(); });
   async function useSong(blob, name) { actx ??= new AudioContext(); song = await actx.decodeAudioData(await blob.arrayBuffer()); st.songName = name; $('songInfo').textContent = ''; }
@@ -88,46 +96,46 @@ export async function boot({ key, film, defaults = {}, ready, name = () => key }
     const w = Math.round(Math.min(r.width * Math.min(devicePixelRatio, 2), a < 1 ? 1080 : 1920) / 2) * 2, h = Math.round(w / a / 2) * 2; if (view.width !== w || view.height !== h) { view.width = w; view.height = h; draw(); }
   }
   function draw() {
-    if (!started || job) return; const T = film.duration; film.render(t, vctx); if (film.page) { const p = film.page(t); root.setProperty('--stage', p.bg); root.setProperty('--stageInk', p.ink); }
+    if (!started || job) return; const T = total(); frame(t, vctx); if (film.page) { const p = film.page(Math.min(t, film.duration)); root.setProperty('--stage', p.bg); root.setProperty('--stageInk', p.ink); }
     const s = $('seek'); s.value = t / T * 1000; fill(s); $('clock').textContent = `${t.toFixed(1)} / ${T.toFixed(1)} s`; s.setAttribute('aria-valuetext', t.toFixed(1) + ' seconds');
   }
   function play(on) {
     playing = on; $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); $('playIcon').setAttribute('d', on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z');
-    if (on) { if (t >= film.duration) t = 0; last = 0; requestAnimationFrame(tick); hear(); } else hush(); draw();
+    if (on) { if (t >= total()) t = 0; last = 0; requestAnimationFrame(tick); hear(); } else hush(); draw();
   }
   function tick(now) {
     if (!playing || job) return; if (live && actx.state === 'running') t = Math.max(t, live.from + actx.currentTime - live.at); else if (last) t += Math.min(.4, (now - last) / 1000); last = now;
-    if (t >= film.duration) { t = film.duration; play(false); return; } draw(); requestAnimationFrame(tick);
+    if (t >= total()) { t = total(); play(false); return; } draw(); requestAnimationFrame(tick);
   }
   /** Jump to second x and pause there. */
-  function seek(x) { if (playing) play(false); t = Math.min(Math.max(0, x), film.duration); draw(); }
+  function seek(x) { if (playing) play(false); t = Math.min(Math.max(0, x), total()); draw(); }
   /** Call after the film changed. restart: play from the beginning (a new trip); otherwise stay at the same place. */
   function refresh(restart = false) {
     if (job) { stale = true; return; } const was = +$('len').value || film.duration; started = true; root.setProperty('--ar', ratio()); setSeg('aspect', st.aspect);
     $('len').min = film.least || 6; $('len').value = st.length; $('lenOut').textContent = st.length + ' s'; if (!restart && was !== st.length) t *= st.length / was;
     for (const k of ['musicVol', 'travelVol']) { $(k).value = st[k]; $(k + 'Out').textContent = st[k] ? st[k] + '%' : 'Off'; } $('musicVol').disabled = st.music === 'none'; $('music').lastChild.textContent = st.songName ? `Your music: ${st.songName}` : 'Choose your own file…'; $('music').value = st.music;
-    const spare = st.music === 'own' && song ? Math.floor(song.duration - 1) : 0; $('fromBox').hidden = spare < 1; if (spare >= 1) { $('musicStart').max = spare; $('musicStart').value = st.musicStart; $('musicStartOut').textContent = clockText(st.musicStart); fill($('musicStart')); } $('res').value = st.res; $('fps').value = st.fps;
+    const spare = st.music === 'own' && song ? Math.floor(song.duration - 1) : 0; $('fromBox').hidden = spare < 1; if (spare >= 1) { $('musicStart').max = spare; $('musicStart').value = st.musicStart; $('musicStartOut').textContent = clockText(st.musicStart); fill($('musicStart')); } $('res').value = st.res; $('fps').value = st.fps; $('endCard').checked = st.endCard;
     for (const k of ['len', 'musicVol', 'travelVol']) fill($(k)); $('export').disabled = !canExport; save(); size();
-    if (restart) { t = still ? film.duration * .5 : 0; play(!still); } else { t = Math.min(t, film.duration); draw(); if (playing) again(); }
+    if (restart) { t = still ? film.duration * .5 : 0; play(!still); } else { t = Math.min(t, total()); draw(); if (playing) again(); }
   }
   function save() { try { localStorage.setItem(key, JSON.stringify(st)); } catch { } }
 
   /* ---------- export ---------- */
   async function startExport() {
-    if (job) return; play(false); const me = job = new AbortController(), a = ratio(), s = +st.res, fps = +st.fps, W = a >= 1 ? Math.round(s * a / 2) * 2 : s, H = a >= 1 ? s : Math.round(s / a / 2) * 2, seconds = film.duration;
+    if (job) return; play(false); const me = job = new AbortController(), a = ratio(), s = +st.res, fps = +st.fps, W = a >= 1 ? Math.round(s * a / 2) * 2 : s, H = a >= 1 ? s : Math.round(s / a / 2) * 2, seconds = total();
     $('doneT').textContent = 'Rendering your video'; $('working').hidden = false; $('ready').hidden = true; $('prog').value = 0; $('progText').textContent = 'Preparing the sound'; $('saveInfo').textContent = $('exportInfo').textContent = ''; dlg.showModal();
     try {
       await new Promise(f => setTimeout(f, 30)); const p = await parts(), sound = p.travel || p.music ? await renderMix(p) : null; await document.fonts.ready;
-      const { blob, cover } = await exportVideo({ render: (x, c) => film.render(x, c), width: W, height: H, fps, seconds, sound, title: name(), signal: me.signal, onProgress: (i, n, left) => { $('prog').value = i / n; $('progText').textContent = `Frame ${i} of ${n}${i > 15 ? `, about ${left > 90 ? Math.round(left / 60) + ' min' : Math.max(1, Math.round(left)) + ' s'} left` : ''}`; } });
+      const { blob, cover } = await exportVideo({ render: frame, width: W, height: H, fps, seconds, sound, title: name(), signal: me.signal, onProgress: (i, n, left) => { $('prog').value = i / n; $('progText').textContent = `Frame ${i} of ${n}${i > 15 ? `, about ${left > 90 ? Math.round(left / 60) + ' min' : Math.max(1, Math.round(left)) + ' s'} left` : ''}`; } });
       if (clip) { URL.revokeObjectURL(clip.url); URL.revokeObjectURL(clip.cover); }
       const file = `${norm(name()).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || key}-${st.aspect.replace(':', 'x')}.mp4`; clip = { blob, file: new File([blob], file, { type: 'video/mp4' }), cover: URL.createObjectURL(cover), url: URL.createObjectURL(blob), name: file };
       $('doneT').textContent = 'Your video is ready'; $('working').hidden = true; $('ready').hidden = false; $('share').hidden = !navigator.canShare?.({ files: [clip.file] }); $('clip').poster = clip.cover; $('clip').src = clip.url; if (!still) $('clip').play().catch(() => { });
-      $('clipInfo').textContent = `${W} × ${H}, ${fps} frames a second, ${seconds} s, ${(blob.size / 1048576).toFixed(1)} MB MP4${sound ? ', with sound' : ', no sound'}`; shell.clip = clip;
+      $('clipInfo').textContent = `${W} × ${H}, ${fps} frames a second, ${Math.round(seconds)} s, ${(blob.size / 1048576).toFixed(1)} MB MP4${sound ? ', with sound' : ', no sound'}`; shell.clip = clip; count('made');
     } catch (e) { dlg.close(); $('exportInfo').textContent = me.signal.aborted ? 'Export cancelled.' : `Export failed: ${e.message}`; if (!me.signal.aborted) console.error(e); }
     finally { job = null; size(); if (stale) { stale = false; shell.onStale?.(); } draw(); }
   }
-  $('save').onclick = () => { if (!clip) return; const a = el('a', { href: clip.url, download: clip.name }); document.body.append(a); a.click(); a.remove(); $('saveInfo').textContent = `Saving ${clip.name}`; };
-  $('share').onclick = async () => { try { await navigator.share({ files: [clip.file], title: clip.name }); } catch (e) { if (e.name !== 'AbortError') $('saveInfo').textContent = 'Sharing did not work here. Use Save video.'; } };
+  $('save').onclick = () => { if (!clip) return; const a = el('a', { href: clip.url, download: clip.name }); document.body.append(a); a.click(); a.remove(); $('saveInfo').textContent = `Saving ${clip.name}`; count('saved'); };
+  $('share').onclick = async () => { try { await navigator.share({ files: [clip.file], title: clip.name }); count('shared'); } catch (e) { if (e.name !== 'AbortError') $('saveInfo').textContent = 'Sharing did not work here. Use Save video.'; } };
   $('export').onclick = startExport; $('cancel').onclick = () => job?.abort(); dlg.oncancel = e => { if (job) { e.preventDefault(); job.abort(); } }; $('close').onclick = () => dlg.close(); dlg.onclose = () => $('clip').pause();
   if (!canExport) $('exportInfo').textContent = 'This browser can preview but not encode video. Use a current version of Chrome, Edge, Safari or Firefox to export.';
 
@@ -142,7 +150,8 @@ export async function boot({ key, film, defaults = {}, ready, name = () => key }
   for (const [k, knob] of [['musicVol', 'music'], ['travelVol', 'travel']]) $(k).oninput = e => { const was = st[k]; st[k] = +e.target.value; if (live) live[knob].value = st[k] / 100; $(k + 'Out').textContent = st[k] ? st[k] + '%' : 'Off'; fill(e.target); save(); if (playing && !was !== !st[k]) again(); };
   $('len').oninput = e => { const x = t / film.duration; st.length = +e.target.value; st.auto = false; shell.onChange?.('length'); t = x * film.duration; draw(); };
   for (const k of ['res', 'fps']) $(k).onchange = e => { st[k] = e.target.value; save(); };
-  $('play').onclick = () => play(!playing); $('seek').oninput = e => seek(e.target.value / 1000 * film.duration);
+  $('play').onclick = () => play(!playing); $('seek').oninput = e => seek(e.target.value / 1000 * total());
+  $('endCard').onchange = e => { st.endCard = e.target.checked; refresh(); if (st.endCard && !playing) seek(total()); }; // show what was switched on
   addEventListener('keydown', e => { if (e.key === ' ' && e.target === document.body) { e.preventDefault(); play(!playing); } }); const watch = new ResizeObserver(size); watch.observe(view);
 
   /* ---------- start ---------- */

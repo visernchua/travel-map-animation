@@ -19,7 +19,8 @@
     "check": "cf deploy --dry-run",
     "deploy": "cf deploy",
     "test": "node --test test/*.test.js",
-    "licenses": "node tools/licenses.mjs"
+    "licenses": "node tools/licenses.mjs",
+    "stats": "node tools/stats.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.1",

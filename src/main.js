@@ -1,4 +1,6 @@
 import './style.css';
+import { count, counting } from './count.js';
+import { CARD, drawEndCard } from './endcard.js';
 import { canExport, exportVideo } from './exporter.js';
 import { Film } from './film.js';
 import { G } from './globe.js';
@@ -17,7 +19,9 @@ const night = matchMedia('(prefers-color-scheme: dark)'), KEY = 'travel-map-vide
 const PHOTO = 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v9.6l4.6-5.2 3.4 3.8 3.6-4.6L20 15.4V7zm4.4.9a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z';
 const ASPECTS = [['16:9', 'Wide 16:9', 16 / 9], ['9:16', 'Tall 9:16', 9 / 16], ['1:1', 'Square', 1]], CAMS = [['follow', 'Follow along'], ['overview', 'Whole route']];
 const PRESETS = [['KL to Tokyo', ['Kuala Lumpur', 'Tokyo']], ['Asia hop', ['Kuala Lumpur', 'Bangkok', 'Seoul', 'Tokyo']], ['Plane, train, car and ship', ['London', 'Paris', 'Barcelona', 'Rome', 'Athens'], ['train', 'car', 'ship', 'plane']], ['Round the world', ['Paris', 'Dubai', 'Singapore', 'Sydney', 'Los Angeles', 'Paris']]];
-const DEF = { look: null, aspect: '16:9', camera: 'follow', length: 12, auto: true, title: '', showTitle: true, distance: true, names: true, flags: true, clouds: true, travelVol: 70, music: 'none', musicVol: 50, musicStart: 0, songName: '', res: '1080', fps: '30' };
+const DEF = { look: null, aspect: '16:9', camera: 'follow', length: 12, auto: true, title: '', showTitle: true, distance: true, names: true, flags: true, clouds: true, travelVol: 70, music: 'none', musicVol: 50, musicStart: 0, songName: '', endCard: true, res: '1080', fps: '30' };
+// What is played and exported: the film, then the end card if it is wanted.
+const total = () => st.length + (st.endCard ? CARD : 0), frame = (x, c) => { Film.render(Math.min(x, st.length), c); if (x > st.length) { const L = Film.LOOKS[lookNow()]; drawEndCard(c, x - st.length, { bg: L.stage, ink: L.stageInk }); } };
 const FLAGS_OF = ['showTitle', 'distance', 'names', 'flags', 'clouds'];
 
 /** The trip: each stop is { city, mode: how you get there, photos: [{ id, bmp, url }] }. */
@@ -99,12 +103,12 @@ function commit(restart = true) {
   view.setAttribute('aria-label', `Preview: ${cs.map((c, i) => (i ? MODES[modes[i - 1]].name.toLowerCase() + ' to ' : '') + c.name).join(', ')}, on a 3D globe`);
   const words = [...new Set([...cs.map(c => c.name + c.country), st.title].join(''))].sort().join(''); if (words !== fonted) { fonted = words; Promise.all([700, 600, 500].map(w => document.fonts.load(`${w} 40px "Barlow Condensed"`, words))).then(() => { if (Film.ready) { Film.relabel(); draw(); } }).catch(() => { }); } // letters such as ő come in their own font file
   $('export').disabled = !canExport; sync(); save();
-  if (restart) { t = still ? st.length * .5 : 0; play(!still); } else { t = Math.min(t, st.length); draw(); if (playing) again(); }
+  if (restart) { t = still ? st.length * .5 : 0; play(!still); } else { t = Math.min(t, total()); draw(); if (playing) again(); }
 }
 function sync() {
   for (const b of $('looks').children) b.setAttribute('aria-pressed', b.value === lookNow());
   for (const k of ['aspect', 'camera']) for (const b of $(k).children) { const on = b.value === st[k]; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }
-  $('len').value = st.length; $('lenOut').textContent = st.length + ' s'; $('title').value = st.title; $('title').disabled = !st.showTitle; for (const k of FLAGS_OF) $(k).checked = st[k];
+  $('len').value = st.length; $('lenOut').textContent = st.length + ' s'; $('title').value = st.title; $('title').disabled = !st.showTitle; for (const k of [...FLAGS_OF, 'endCard']) $(k).checked = st[k];
   for (const k of ['musicVol', 'travelVol']) { $(k).value = st[k]; $(k + 'Out').textContent = st[k] ? st[k] + '%' : 'Off'; } $('musicVol').disabled = st.music === 'none'; $('res').value = st.res; $('fps').value = st.fps;
   $('music').options[$('music').options.length - 1].textContent = st.songName ? `Your music: ${st.songName}` : 'Choose your own file…'; $('music').value = st.music;
   const spare = st.music === 'own' && song ? Math.floor(song.duration - 1) : 0; $('fromBox').hidden = spare < 1; if (spare >= 1) { $('musicStart').max = spare; $('musicStart').value = st.musicStart; $('musicStartOut').textContent = clockText(st.musicStart); fill($('musicStart')); }
@@ -116,13 +120,13 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...st, sto
 let actx = null, live = null, turn = 0, later = 0, travelKey = '', travelJob = null;
 const travelSound = () => { if (!st.travelVol) return null; const k = JSON.stringify(Film.timing); if (k !== travelKey) { travelKey = k; travelJob = renderTravel(Film.timing).catch(e => { console.warn(e); travelKey = ''; return null; }); } return travelJob; };
 const musicBuffer = () => st.music === 'own' ? song : st.music === 'none' ? null : tune(st.music);
-const ingredients = async () => ({ travel: await travelSound(), music: musicBuffer(), start: st.music === 'own' ? st.musicStart : 0, T: st.length, travelVol: st.travelVol / 100, musicVol: st.musicVol / 100 });
+const ingredients = async () => ({ travel: await travelSound(), music: musicBuffer(), start: st.music === 'own' ? st.musicStart : 0, T: total(), travelVol: st.travelVol / 100, musicVol: st.musicVol / 100 });
 const hush = () => { turn++; live?.stop(); live = null; }, again = () => { clearTimeout(later); later = setTimeout(hear, 220); };
 async function hear() { // browsers allow sound only after a click or key press; until then the preview plays silently
   hush(); if (!playing || exporting || !(navigator.userActivation?.hasBeenActive ?? true)) return; const me = turn;
   try {
     actx ??= new AudioContext(); actx.resume(); const parts = await ingredients(); if (me !== turn || !playing || exporting || !parts.travel && !parts.music) return;
-    live = { ...connect(actx, { ...parts, from: Math.min(t, st.length) }), from: t, at: actx.currentTime };
+    live = { ...connect(actx, { ...parts, from: Math.min(t, total()) }), from: t, at: actx.currentTime };
   } catch (e) { console.warn(e); }
 }
 for (const x of ['pointerup', 'keyup']) addEventListener(x, () => { if (playing && !live && !exporting) again(); });
@@ -135,16 +139,16 @@ function size() {
   const w = Math.round(Math.min(r.width * Math.min(devicePixelRatio, 2), a < 1 ? 1080 : 1920) / 2) * 2, h = Math.round(w / a / 2) * 2; if (view.width !== w || view.height !== h) { view.width = w; view.height = h; draw(); }
 }
 function draw() {
-  if (!Film.ready || exporting || !Film.km) return; Film.render(t, vctx);
-  const s = $('seek'); s.value = t / st.length * 1000; fill(s); $('clock').textContent = `${t.toFixed(1)} / ${st.length.toFixed(1)} s`; s.setAttribute('aria-valuetext', t.toFixed(1) + ' seconds');
+  if (!Film.ready || exporting || !Film.km) return; const T = total(); frame(t, vctx);
+  const s = $('seek'); s.value = t / T * 1000; fill(s); $('clock').textContent = `${t.toFixed(1)} / ${T.toFixed(1)} s`; s.setAttribute('aria-valuetext', t.toFixed(1) + ' seconds');
 }
 function play(on) {
   playing = on; $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); $('playIcon').setAttribute('d', on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z');
-  if (on) { if (t >= st.length) t = 0; last = 0; requestAnimationFrame(tick); hear(); } else hush(); draw();
+  if (on) { if (t >= total()) t = 0; last = 0; requestAnimationFrame(tick); hear(); } else hush(); draw();
 }
 function tick(now) {
   if (!playing || exporting) return; if (live && actx.state === 'running') t = Math.max(t, live.from + actx.currentTime - live.at); else if (last) t += Math.min(.4, (now - last) / 1000); last = now;
-  if (t >= st.length) { t = st.length; play(false); return; } draw(); requestAnimationFrame(tick);
+  if (t >= total()) { t = total(); play(false); return; } draw(); requestAnimationFrame(tick);
 }
 
 /* ---------- export ---------- */
@@ -153,21 +157,21 @@ async function settled() { // wait for photos, with a word if it takes a moment
 }
 async function startExport() {
   if (exporting) return; play(false); await settled(); if (exporting) return;
-  const job = exporting = new AbortController(), a = ratio(), s = +st.res, fps = +st.fps, W = a >= 1 ? Math.round(s * a / 2) * 2 : s, H = a >= 1 ? s : Math.round(s / a / 2) * 2, seconds = st.length, r = route(), title = st.title.trim() || autoTitle(r);
+  const job = exporting = new AbortController(), a = ratio(), s = +st.res, fps = +st.fps, W = a >= 1 ? Math.round(s * a / 2) * 2 : s, H = a >= 1 ? s : Math.round(s / a / 2) * 2, seconds = total(), r = route(), title = st.title.trim() || autoTitle(r);
   $('doneT').textContent = 'Rendering your video'; $('working').hidden = false; $('ready').hidden = true; $('prog').value = 0; $('progText').textContent = 'Preparing the sound'; $('saveInfo').textContent = $('exportInfo').textContent = ''; $('done').showModal();
   try {
     await new Promise(f => setTimeout(f, 30)); const parts = await ingredients(), sound = parts.travel || parts.music ? await renderMix(parts) : null; await document.fonts.ready;
-    const { blob, cover } = await exportVideo({ render: Film.render, width: W, height: H, fps, seconds, sound, title, signal: job.signal, onProgress: (i, n, left) => { $('prog').value = i / n; $('progText').textContent = `Frame ${i} of ${n}${i > 15 ? `, about ${left > 90 ? Math.round(left / 60) + ' min' : Math.max(1, Math.round(left)) + ' s'} left` : ''}`; } });
+    const { blob, cover } = await exportVideo({ render: frame, width: W, height: H, fps, seconds, sound, title, signal: job.signal, onProgress: (i, n, left) => { $('prog').value = i / n; $('progText').textContent = `Frame ${i} of ${n}${i > 15 ? `, about ${left > 90 ? Math.round(left / 60) + ' min' : Math.max(1, Math.round(left)) + ' s'} left` : ''}`; } });
     if (clip) { URL.revokeObjectURL(clip.url); URL.revokeObjectURL(clip.cover); }
     const name = `${norm(title).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'vs-travel-animation'}-${st.aspect.replace(':', 'x')}.mp4`; clip = { file: new File([blob], name, { type: 'video/mp4' }), cover: URL.createObjectURL(cover), url: URL.createObjectURL(blob), name };
     $('doneT').textContent = 'Your video is ready'; $('working').hidden = true; $('ready').hidden = false; $('share').hidden = !navigator.canShare?.({ files: [clip.file] }); $('clip').poster = clip.cover; $('clip').src = clip.url; if (!still) $('clip').play().catch(() => { });
-    $('clipInfo').textContent = `${W} × ${H}, ${fps} frames a second, ${seconds} s, ${(blob.size / 1048576).toFixed(1)} MB MP4${sound ? ', with sound' : ', no sound'}`;
+    $('clipInfo').textContent = `${W} × ${H}, ${fps} frames a second, ${Math.round(seconds)} s, ${(blob.size / 1048576).toFixed(1)} MB MP4${sound ? ', with sound' : ', no sound'}`; count('made');
   } catch (e) { $('done').close(); $('exportInfo').textContent = job.signal.aborted ? 'Export cancelled.' : `Export failed: ${e.message}`; if (!job.signal.aborted) console.error(e); }
   finally { exporting = null; size(); if (stale) { stale = false; commit(false); } else draw(); }
 }
 $('export').onclick = startExport; $('cancel').onclick = () => exporting?.abort(); $('done').oncancel = e => { if (exporting) { e.preventDefault(); exporting.abort(); } };
-$('save').onclick = () => { if (!clip) return; const a = el('a', { href: clip.url, download: clip.name }); document.body.append(a); a.click(); a.remove(); $('saveInfo').textContent = `Saving ${clip.name}`; };
-$('share').onclick = async () => { try { await navigator.share({ files: [clip.file], title: clip.name }); } catch (e) { if (e.name !== 'AbortError') $('saveInfo').textContent = 'Sharing did not work here. Use Save video.'; } };
+$('save').onclick = () => { if (!clip) return; const a = el('a', { href: clip.url, download: clip.name }); document.body.append(a); a.click(); a.remove(); $('saveInfo').textContent = `Saving ${clip.name}`; count('saved'); };
+$('share').onclick = async () => { try { await navigator.share({ files: [clip.file], title: clip.name }); count('shared'); } catch (e) { if (e.name !== 'AbortError') $('saveInfo').textContent = 'Sharing did not work here. Use Save video.'; } };
 $('close').onclick = () => $('done').close(); $('done').onclose = () => $('clip').pause();
 
 /* ---------- controls ---------- */
@@ -195,11 +199,13 @@ $('song').onchange = async e => { const f = e.target.files[0]; e.target.value = 
 for (const [k, knob] of [['musicVol', 'music'], ['travelVol', 'travel']]) $(k).oninput = e => { const was = st[k]; st[k] = +e.target.value; if (live) live[knob].value = st[k] / 100; sync(); save(); if (playing && !was !== !st[k]) again(); };
 $('musicStart').oninput = e => { st.musicStart = +e.target.value; sync(); save(); if (playing) again(); };
 $('play').onclick = () => play(!playing);
-$('seek').oninput = e => { if (playing) play(false); t = e.target.value / 1000 * st.length; draw(); };
+$('seek').oninput = e => { const to = e.target.value / 1000 * total(); if (playing) play(false); t = to; draw(); }; // pausing redraws the slider, so read it first
+$('endCard').onchange = e => { st.endCard = e.target.checked; if (route().length < 2) return save(); commit(false); if (st.endCard && !playing) { t = total(); draw(); } }; // show what was switched on
 addEventListener('keydown', e => { if (e.key === ' ' && e.target === document.body) { e.preventDefault(); play(!playing); } });
 if (!canExport) $('exportInfo').textContent = 'This browser can preview but not encode video. Use a current version of Chrome, Edge, Safari or Firefox to export.';
 
 /* ---------- start ---------- */
+$('counted').hidden = !counting;
 new ResizeObserver(size).observe(view);
 night.addEventListener('change', () => { if (Film.ready && !st.look && !exporting && route().length > 1) commit(false); });
 async function start() {
