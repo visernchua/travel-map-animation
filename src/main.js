@@ -1,19 +1,19 @@
 import './style.css';
 import { canExport, exportVideo } from './exporter.js';
 import { Film } from './film.js';
+import { G } from './globe.js';
 import { connect, renderMix } from './mix.js';
 import { MODES, tallyModes } from './modes.js';
 import { TUNES, tune } from './music.js';
+import { $, clockText, el, fill, flagOf, loadData, picture, still } from './page.js';
 import { MAX_PHOTOS, preparePhoto } from './photos.js';
 import { MAX_LEGS, indexCities, norm, parseRoute, search } from './places.js';
 import { renderTravel } from './sound.js';
 import { getFile, keepOnly, putFile } from './store.js';
 import { LONGEST, comfy, least } from './timeline.js';
 
-const $ = id => document.getElementById(id), view = $('view'), vctx = view.getContext('2d');
-const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in e && k !== 'list' ? e[k] = v : e.setAttribute(k, v); e.append(...kids); return e; };
-const picture = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('fill-rule', 'evenodd'); p.setAttribute('d', d); s.append(p); return s; };
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches, night = matchMedia('(prefers-color-scheme: dark)'), KEY = 'travel-map-video';
+const view = $('view'), vctx = view.getContext('2d');
+const night = matchMedia('(prefers-color-scheme: dark)'), KEY = 'travel-map-video'; // the app's first name: kept, so trips saved back then still open
 const PHOTO = 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v9.6l4.6-5.2 3.4 3.8 3.6-4.6L20 15.4V7zm4.4.9a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z';
 const ASPECTS = [['16:9', 'Wide 16:9', 16 / 9], ['9:16', 'Tall 9:16', 9 / 16], ['1:1', 'Square', 1]], CAMS = [['follow', 'Follow along'], ['overview', 'Whole route']];
 const PRESETS = [['KL to Tokyo', ['Kuala Lumpur', 'Tokyo']], ['Asia hop', ['Kuala Lumpur', 'Bangkok', 'Seoul', 'Tokyo']], ['Plane, train, car and ship', ['London', 'Paris', 'Barcelona', 'Rome', 'Athens'], ['train', 'car', 'ship', 'plane']], ['Round the world', ['Paris', 'Dubai', 'Singapore', 'Sydney', 'Los Angeles', 'Paris']]];
@@ -26,7 +26,6 @@ const stop = (city = null, mode = 'plane', photos = []) => ({ city, mode, photos
 const ratio = () => ASPECTS.find(a => a[0] === st.aspect)[2], lookNow = () => st.look || (night.matches ? 'midnight' : 'marigold');
 
 /* ---------- route editor ---------- */
-function flagOf(iso, e = el('span', { className: 'flag', 'aria-hidden': 'true' })) { const i = Film.flagAt(iso); e.hidden = i < 0; if (i >= 0) { e.style.setProperty('--x', i % 16); e.style.setProperty('--y', Math.floor(i / 16)); } return e; }
 function drawStops(focus) {
   $('stops').replaceChildren(...stops.map((s, i) => {
     const id = 'stop' + i, name = i === 0 ? 'From' : i === stops.length - 1 ? 'To' : 'Stop ' + i, c0 = s.city;
@@ -102,7 +101,6 @@ function commit(restart = true) {
   $('export').disabled = !canExport; sync(); save();
   if (restart) { t = still ? st.length * .5 : 0; play(!still); } else { t = Math.min(t, st.length); draw(); if (playing) again(); }
 }
-const clockText = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, fill = r => r.style.setProperty('--v', (r.max > r.min ? (r.value - r.min) / (r.max - r.min) * 100 : 0) + '%');
 function sync() {
   for (const b of $('looks').children) b.setAttribute('aria-pressed', b.value === lookNow());
   for (const k of ['aspect', 'camera']) for (const b of $(k).children) { const on = b.value === st[k]; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }
@@ -161,7 +159,7 @@ async function startExport() {
     await new Promise(f => setTimeout(f, 30)); const parts = await ingredients(), sound = parts.travel || parts.music ? await renderMix(parts) : null; await document.fonts.ready;
     const { blob, cover } = await exportVideo({ render: Film.render, width: W, height: H, fps, seconds, sound, title, signal: job.signal, onProgress: (i, n, left) => { $('prog').value = i / n; $('progText').textContent = `Frame ${i} of ${n}${i > 15 ? `, about ${left > 90 ? Math.round(left / 60) + ' min' : Math.max(1, Math.round(left)) + ' s'} left` : ''}`; } });
     if (clip) { URL.revokeObjectURL(clip.url); URL.revokeObjectURL(clip.cover); }
-    const name = `${norm(title).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'travel-map'}-${st.aspect.replace(':', 'x')}.mp4`; clip = { file: new File([blob], name, { type: 'video/mp4' }), cover: URL.createObjectURL(cover), url: URL.createObjectURL(blob), name };
+    const name = `${norm(title).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'vs-travel-animation'}-${st.aspect.replace(':', 'x')}.mp4`; clip = { file: new File([blob], name, { type: 'video/mp4' }), cover: URL.createObjectURL(cover), url: URL.createObjectURL(blob), name };
     $('doneT').textContent = 'Your video is ready'; $('working').hidden = true; $('ready').hidden = false; $('share').hidden = !navigator.canShare?.({ files: [clip.file] }); $('clip').poster = clip.cover; $('clip').src = clip.url; if (!still) $('clip').play().catch(() => { });
     $('clipInfo').textContent = `${W} × ${H}, ${fps} frames a second, ${seconds} s, ${(blob.size / 1048576).toFixed(1)} MB MP4${sound ? ', with sound' : ', no sound'}`;
   } catch (e) { $('done').close(); $('exportInfo').textContent = job.signal.aborted ? 'Export cancelled.' : `Export failed: ${e.message}`; if (!job.signal.aborted) console.error(e); }
@@ -204,28 +202,19 @@ if (!canExport) $('exportInfo').textContent = 'This browser can preview but not 
 /* ---------- start ---------- */
 new ResizeObserver(size).observe(view);
 night.addEventListener('change', () => { if (Film.ready && !st.look && !exporting && route().length > 1) commit(false); });
-/** Fetch one of the app's own files, trying again past the browser's cache if it fails. */
-async function fetchFile(f, tries = 4) {
-  for (let i = 0; ; i++) {
-    const r = await fetch(f, i ? { cache: 'reload' } : {}).catch(() => null); if (r?.ok) return r;
-    if (i === tries - 1) throw Error(`${f.slice(1)} did not load`); await new Promise(w => setTimeout(w, 400 * 2 ** i));
-  }
-}
 async function start() {
   try {
     let old = {}; try { old = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { }
     for (const k in DEF) if (typeof old[k] === typeof DEF[k] || k === 'look' && Film.LOOKS[old[k]]) st[k] = old[k];
     if (!ASPECTS.some(a => a[0] === st.aspect)) st.aspect = DEF.aspect; if (!CAMS.some(a => a[0] === st.camera)) st.camera = DEF.camera; if (!TUNES[st.music] && st.music !== 'own') st.music = 'none'; st.length = Math.min(LONGEST, Math.max(6, st.length));
-    let got = 0; const load = async f => { const r = await fetchFile(f); const rd = r.body.getReader(), bits = []; for (; ;) { const { done, value } = await rd.read(); if (done) break; bits.push(value); got += value.length; $('load').textContent = `Loading the globe, ${Math.round(got / 1024).toLocaleString('en-US')} KB`; } return JSON.parse(await new Blob(bits).text()); };
-    const flags = fetchFile('/flags.webp').then(r => r.blob()).then(async b => { Film.flags = await createImageBitmap(b); document.documentElement.style.setProperty('--flags', `url(${URL.createObjectURL(b)})`); }).catch(e => console.warn('Flags did not load', e)); // the film still runs without them
-    const [rows, world] = await Promise.all([load('/cities.json'), load('/world.json'), flags]); cities = indexCities(rows);
+    const [rows, world, flags] = await loadData(words => { $('load').textContent = words; }); G.flags = flags; cities = indexCities(rows);
     $('load').textContent = 'Raising the continents'; await new Promise(r => setTimeout(r, 30)); Film.init(world, rows); $('load').textContent = '';
     for (const s of Array.isArray(old.stops) ? old.stops.slice(0, MAX_LEGS + 1) : []) {
       let c = byName(s.n, s.c); if (!c) continue; if (c.codes.includes(s.code)) c = { ...c, codes: [s.code, ...c.codes.filter(x => x !== s.code)] };
       const photos = []; for (const id of s.photos || []) try { const blob = await getFile(id); if (blob) photos.push({ id, bmp: await createImageBitmap(blob), url: URL.createObjectURL(blob) }); } catch { } stops.push(stop(c, MODES[s.mode] ? s.mode : 'plane', photos));
     }
     if (st.music === 'own') try { const f = await getFile('song'); if (!f) throw 0; await useSong(f, st.songName); } catch { st.music = 'none'; st.songName = ''; }
-    if (stops.length < 2) stops = PRESETS[0][1].map(n => stop(byName(n))); keepOnly([...stops.flatMap(s => s.photos.map(p => p.id)), 'song']).catch(() => { });
+    if (stops.length < 2) stops = PRESETS[0][1].map(n => stop(byName(n))); keepOnly([...stops.flatMap(s => s.photos.map(p => p.id)), 'song'], id => id.startsWith('photo-')).catch(() => { });
     drawStops(); sync(); commit();
   } catch (e) { $('load').textContent = /WebGL/i.test(e.message) ? 'This browser could not start 3D graphics (WebGL). Turn on hardware acceleration and reload.' : `The globe could not load: ${e.message}. Reload to try again.`; console.error(e); }
 }

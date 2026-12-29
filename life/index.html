@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life map | VS Travel Animation</title>
+<meta name="description" content="Make a video of the places someone has lived, with the years counting up, photos at each home and one thread joining them all.">
+<meta property="og:title" content="Life map">
+<meta property="og:description" content="Make a video of the places someone has lived, with the years counting up, photos at each home and one thread joining them all.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6b48f">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/life/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">VS Travel Animation</a>
+  <nav aria-label="Kinds of video">
+    <a href="/">One trip</a>
+    <a href="/year/">Year in travel</a>
+    <a href="/meet/">Two paths meet</a>
+    <a href="/life/" aria-current="page">Life map</a>
+    <a href="/world/">Fill the world</a>
+    <a href="/explorer/">Explorer map</a>
+  </nav>
+</header>
+<main>
+  <section class="stage" aria-label="Video preview"></section>
+  <form class="panel" id="form" autocomplete="off">
+    <div class="lead"><h1>Life map</h1><p>The places someone has lived, with the years counting up and photos at each home.</p></div>
+    <fieldset><legend>Whose life</legend>
+      <div class="note" id="sample"></div>
+      <label for="name">Name <small>optional</small></label><input id="name" type="text" maxlength="40">
+      <label for="title">Title</label><input id="title" type="text" maxlength="90" placeholder="For example, Four homes and a boat">
+    </fieldset>
+    <fieldset><legend>Homes</legend>
+      <ol id="places"></ol>
+      <div id="add"></div>
+      <div id="ending"><label class="tick"><input type="checkbox" id="living"><span id="livingText">Still living here</span></label>
+        <div id="endBox"><label for="end">Until which year</label><input id="end" type="text" inputmode="numeric" maxlength="4" class="year"></div></div>
+      <p class="hint" id="info" role="status"></p><p class="hint warn" id="warn" role="status"></p>
+    </fieldset>
+    <fieldset><legend>Show in the video</legend>
+      <div class="checks two">
+        <label><input type="checkbox" id="showTitle">Name and title</label>
+        <label><input type="checkbox" id="showNames">City names</label>
+        <label><input type="checkbox" id="showFlags">Flags</label>
+        <label><input type="checkbox" id="showSummary">Closing summary</label>
+      </div>
+      <div id="sums" role="group" aria-labelledby="sumsL"><span class="lab" id="sumsL">In the summary</span>
+        <div class="checks two">
+          <label><input type="checkbox" id="sumHomes">Homes</label>
+          <label><input type="checkbox" id="sumCountries">Countries</label>
+          <label><input type="checkbox" id="sumYears">Years</label>
+          <label><input type="checkbox" id="sumDistance">Distance moved</label>
+        </div>
+        <div id="unitBox"><span class="lab" id="unitL">Distance in</span><div class="seg" id="units" role="radiogroup" aria-labelledby="unitL"></div></div>
+      </div>
+      <label for="closing">Closing line <small>optional</small></label><input id="closing" type="text" maxlength="140" placeholder="For example, Happy birthday from all of us">
+    </fieldset>
+    <div id="common"></div>
+  </form>
+</main>
+<script type="module" src="/src/life/app.js"></script>
+</body>
+</html>

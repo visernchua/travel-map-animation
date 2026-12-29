@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorer map | VS Travel Animation</title>
+<meta name="description" content="Turn a trip into a video of an old expedition map, with inked coasts, sea serpents and a red line that grows from city to city.">
+<meta property="og:title" content="Explorer map">
+<meta property="og:description" content="Turn a trip into a video of an old expedition map, with inked coasts, sea serpents and a red line that grows from city to city.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#9dbfae">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/explorer/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">VS Travel Animation</a>
+  <nav aria-label="Kinds of video">
+    <a href="/">One trip</a>
+    <a href="/year/">Year in travel</a>
+    <a href="/meet/">Two paths meet</a>
+    <a href="/life/">Life map</a>
+    <a href="/world/">Fill the world</a>
+    <a href="/explorer/" aria-current="page">Explorer map</a>
+  </nav>
+</header>
+<main>
+  <section class="stage" aria-label="Video preview"></section>
+  <form class="panel" id="form" autocomplete="off">
+    <div class="lead"><h1>Explorer map</h1><p>One trip on a hand-drawn expedition map, with a red line that grows as you travel.</p></div>
+    <fieldset><legend>Trip</legend>
+      <div id="example" class="example"><p id="exampleText">This is an example trip.</p><button type="button" id="fresh">Start your own</button></div>
+      <ol id="stops" aria-label="Places in order"></ol>
+      <div id="add"></div>
+      <p class="hint" id="undoLine" role="status" hidden><span id="undoText"></span> <button type="button" id="undo">Undo</button></p>
+      <p class="hint" id="info" role="status"></p>
+      <ul id="warn" class="warns" role="status"></ul>
+    </fieldset>
+    <fieldset><legend>Map</legend>
+      <label for="title">Title</label><input type="text" id="title" maxlength="48" placeholder="Leave empty for no title">
+      <span class="lab" id="lookL">Paper and ink</span><div class="looks" id="looks" role="group" aria-labelledby="lookL"></div>
+      <div class="checks" id="checks"></div>
+      <span class="lab" id="unitL">Distance in</span><div class="seg" id="unit" role="radiogroup" aria-labelledby="unitL"></div>
+    </fieldset>
+    <div id="common"></div>
+  </form>
+</main>
+<script type="module" src="/src/explorer/app.js"></script>
+</body>
+</html>

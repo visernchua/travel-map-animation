@@ -1,14 +1,24 @@
-# Travel map video
+# VS Travel Animation
 
-Type your cities and get a 3D travel map video. Fly, take the train, drive or sail between stops, add your photos and music, then save it as an MP4.
+Turn your trips into animated map videos. Fly, take the train, drive or sail between cities, add your photos and music, then save it as an MP4.
 
 **[Try the live demo](https://travel-map-animation.vs-ai-tech.com/)**
 
-[![Four frames from a video: an airplane, a train, a car and a ship travelling across a 3D globe](docs/preview.jpg)](https://travel-map-animation.vs-ai-tech.com/)
+[![Six frames, one from each kind of video: a trip on a yellow globe, a year of coloured routes, two travellers 7,035 km apart, a photo of a harbour beside a red door, North America filled with flags, and an old map with a steam train](docs/preview.jpg)](https://travel-map-animation.vs-ai-tech.com/)
 
-- **Easy routes:** search by city or airport code, or type a whole trip, such as "Kuala Lumpur take flight to Tokyo then train to Osaka". Up to 31 stops.
-- **Your own touches:** up to 6 photos at each stop, three built-in tunes or your own music, four looks, country flags and a running distance.
-- **Ready to post:** wide, tall or square, up to 4K, with sound.
+## Six kinds of video
+
+| Page | What it shows |
+| --- | --- |
+| **One trip** | Up to 31 stops on a 3D globe, with your photos at each one |
+| **Year in travel** | Every trip of a year in date order, with a colour for each month and your totals at the end |
+| **Two paths meet** | Two people setting off from different cities and arriving together, as the distance between them counts down to zero |
+| **Life map** | The places someone has lived, with the years counting up and photos at each home |
+| **Fill the world** | Every country you have been to filling with its own flag, beside a count out of 195 |
+| **Explorer map** | One trip on a hand-drawn expedition map, with a red line that grows as you travel |
+
+- **Easy to fill in:** search by city or airport code. On One trip, Year in travel and Explorer map you can also type a whole trip, such as "Tokyo then train to Osaka".
+- **Ready to post:** wide, tall or square, up to 4K, with travel sounds and three built-in tunes or your own music.
 - **Private:** everything runs in the browser. Photos, music and videos are never uploaded.
 
 ## Deploy your own copy
@@ -85,22 +95,26 @@ This starts the app on your computer and prints its address. It reloads as you e
 
 | File | What it does |
 | --- | --- |
-| `src/main.js` | The page: route editor, settings, preview and saving |
-| `src/film.js` | The 3D globe, camera and lettering |
+| `index.html`, `src/main.js`, `src/film.js` | One trip: the page, and its film |
+| `year/`, `meet/`, `life/`, `world/`, `explorer/` | The other five pages. Each has its code in the folder of the same name in `src/`: `app.js` is the fields, `film.js` is the film |
+| `src/shell.js`, `src/page.js` | What those five share: loading, preview, sound settings, export and saving |
+| `src/globe.js`, `src/draw.js` | The 3D globe, camera, pins and lines, and the lettering on the video |
 | `src/vehicles.js`, `src/modes.js` | The airplane, train, car and ship |
 | `src/paths.js` | Finds routes over land and sea |
-| `src/timeline.js` | Decides when each part happens |
+| `src/timeline.js` | Decides when each part of One trip happens |
 | `src/places.js` | City search, and reading a trip from a sentence |
 | `src/photos.js`, `src/store.js` | Photos on the map, and keeping them in the browser |
 | `src/sound.js`, `src/music.js`, `src/mix.js` | Travel sounds, built-in tunes, and mixing them |
 | `src/exporter.js` | Frame-by-frame MP4 export |
+
+To add a page, copy one of the five, then list it in `vite.config.js` and in the menu of every page. The tests check that you did.
 
 GitHub runs the tests on every push and pull request.
 
 ### Make a release
 
 1. In [CHANGELOG.md](CHANGELOG.md), add a heading for the new version, such as `## 1.1.0 (2027-01-15)`, and list what changed. Commit it.
-2. Raise the version to match, using `patch` for a fix, `minor` for a feature or `major` for a change that needs action from people running their own copy. Then push:
+2. Raise the version to match, using `patch` for a fix, `minor` for a feature or `major` for a big step, or a change that needs action from people running their own copy. Then push:
 
    ```bash
    npm version minor
@@ -112,6 +126,8 @@ GitHub then tests that version and publishes the release, with your notes and a 
 ## Good to know
 
 - Train, car and ship lines are likely routes over land and sea, not real railways, roads or shipping lanes. Their distances are estimates.
+- Fill the world counts the 193 member states of the United Nations and its two observer states. Other places can be filled in too, and are shown as also visited. [CREDITS.md](CREDITS.md) says how borders are drawn.
+- Each page keeps what you enter in your browser, so clearing the site's data clears it too.
 - The built-in music and travel sounds are generated by the code. If you add your own music, make sure you have the right to share it.
 
 ## Licence

@@ -1,0 +1,21 @@
+@import '@fontsource/eb-garamond/500.css';@import '@fontsource/eb-garamond/700.css';@import '@fontsource/eb-garamond/500-italic.css';@import '@fontsource/im-fell-dw-pica-sc/index.css';@import '@fontsource/im-fell-double-pica/400-italic.css';@import '@fontsource/im-fell-english/400-italic.css';@import '@fontsource/jacques-francois-shadow/index.css';
+/* Old explorer map: only what the shared page lacks. */
+.example{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.example p{margin:0;font-size:15px;color:var(--soft)}
+#stops>li{grid-template-columns:44px minmax(0,1fr) 44px 32px}
+#stops>li:has(>.x){grid-template-columns:44px minmax(0,1fr) 44px 32px}
+#stops>li.drag{opacity:.55}
+#stops>li.over{outline-offset:-2px}
+.grip{width:44px;padding:0;display:grid;place-items:center;border-color:transparent;color:var(--soft);touch-action:none;cursor:grab}
+.grip svg{width:20px;height:20px;fill:currentColor;pointer-events:none}
+.x{color:var(--soft)}
+.moves{grid-column:2/-1;display:flex;gap:8px;padding:6px 0 4px}
+.moves button{flex:1;padding:0 8px;font-size:15px}
+#add{margin:10px 0 0 50px;margin-right:0}
+#undoLine button{margin-left:6px;padding:0 12px}
+.warns{list-style:none;margin:8px 0 0;padding:0;font-size:15px;color:var(--mark)}
+.warns li{margin-top:6px}
+.warns:empty{display:none}
+.looks{grid-template-columns:repeat(3,1fr)}
+.looks button{min-height:88px}
+@media(max-width:420px){#add{margin-left:0}}

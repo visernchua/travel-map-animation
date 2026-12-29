@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year in travel | VS Travel Animation</title>
+<meta name="description" content="Turn a year of trips into a 3D map video: every journey in date order, a colour for each month, and your totals at the end.">
+<meta property="og:title" content="Year in travel">
+<meta property="og:description" content="Turn a year of trips into a 3D map video: every journey in date order, a colour for each month, and your totals at the end.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#9cc3e4">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/year/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">VS Travel Animation</a>
+  <nav aria-label="Kinds of video">
+    <a href="/">One trip</a>
+    <a href="/year/" aria-current="page">Year in travel</a>
+    <a href="/meet/">Two paths meet</a>
+    <a href="/life/">Life map</a>
+    <a href="/world/">Fill the world</a>
+    <a href="/explorer/">Explorer map</a>
+  </nav>
+</header>
+<main>
+  <section class="stage" aria-label="Video preview"></section>
+  <form class="panel" id="form" autocomplete="off">
+    <div class="lead"><h1>Year in travel</h1><p>Every trip of one year on one globe, in date order, with a colour for each month and your totals at the end.</p></div>
+    <fieldset>
+      <legend>Your year</legend>
+      <p class="sample" id="sample">These trips are an example. <button type="button" id="own">Start my own year</button></p>
+      <div class="two"><div><label for="year">Year</label><input id="year" type="number" min="1950" max="2100" step="1" inputmode="numeric"></div><div><label for="home">Home city</label><div id="homeBox"></div></div></div>
+    </fieldset>
+    <fieldset>
+      <legend>Trips</legend>
+      <ol id="trips"></ol>
+      <p class="undo" id="undo" role="status" hidden><span id="undoText"></span> <button type="button" id="undoGo">Undo</button></p>
+      <div class="row"><button type="button" id="add">Add a trip</button></div>
+      <p class="hint" id="info" role="status"></p>
+      <details id="many"><summary>Add several at once</summary>
+        <label for="lines">One trip on each line, starting with the date</label>
+        <textarea id="lines" rows="4" placeholder="17 Jan Bangkok&#10;21 Mar fly to Tokyo then train to Osaka" spellcheck="false"></textarea>
+        <div class="row"><button type="button" id="read">Add these trips</button></div>
+        <p class="hint warn" id="readInfo" role="status"></p>
+      </details>
+    </fieldset>
+    <fieldset>
+      <legend>Look</legend>
+      <div class="looks" id="looks" role="group" aria-label="Look"></div>
+      <p class="hint" id="lookInfo"></p>
+      <label for="title">Title on the video</label>
+      <input id="title" type="text" maxlength="50" placeholder="Leave empty for no title">
+      <div class="checks">
+        <label><input type="checkbox" id="showTitle"> Title</label>
+        <label><input type="checkbox" id="distance"> Distance</label>
+        <label><input type="checkbox" id="countries"> Countries</label>
+        <label><input type="checkbox" id="names"> City names</label>
+        <label><input type="checkbox" id="flags"> Flags</label>
+        <label><input type="checkbox" id="clouds"> Clouds</label>
+      </div>
+      <span class="lab" id="camL">Camera</span>
+      <div class="seg" id="camera" role="radiogroup" aria-labelledby="camL"></div>
+    </fieldset>
+    <div id="common"></div>
+  </form>
+</main>
+<script type="module" src="/src/year/app.js"></script>
+</body>
+</html>

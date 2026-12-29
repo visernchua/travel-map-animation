@@ -3,5 +3,6 @@ let db; const open = () => db ??= new Promise((ok, no) => { const r = indexedDB.
 const run = async (mode, f) => { const s = (await open()).transaction('files', mode).objectStore('files'); return new Promise((ok, no) => { const r = f(s); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); };
 export const putFile = (id, value) => run('readwrite', s => s.put(value, id));
 export const getFile = id => run('readonly', s => s.get(id));
-/** Drop everything the trip no longer uses. */
-export async function keepOnly(ids) { const used = new Set(ids); for (const k of await run('readonly', s => s.getAllKeys())) if (!used.has(k)) await run('readwrite', s => s.delete(k)); }
+export const dropFile = id => run('readwrite', s => s.delete(id));
+/** Drop files a page no longer uses. mine(id) says which files are that page's own: the pages share one store, and must never touch each other's. */
+export async function keepOnly(ids, mine) { const used = new Set(ids); for (const k of await run('readonly', s => s.getAllKeys())) if (mine(String(k)) && !used.has(k)) await dropFile(k); }

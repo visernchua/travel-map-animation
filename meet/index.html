@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two paths meet | VS Travel Animation</title>
+<meta name="description" content="Make a video of two people travelling from different cities to the same place, with the distance between them counting down to zero.">
+<meta property="og:title" content="Two paths meet">
+<meta property="og:description" content="Make a video of two people travelling from different cities to the same place, with the distance between them counting down to zero.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e66f9c">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/meet/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">VS Travel Animation</a>
+  <nav aria-label="Kinds of video">
+    <a href="/">One trip</a>
+    <a href="/year/">Year in travel</a>
+    <a href="/meet/" aria-current="page">Two paths meet</a>
+    <a href="/life/">Life map</a>
+    <a href="/world/">Fill the world</a>
+    <a href="/explorer/">Explorer map</a>
+  </nav>
+</header>
+<main>
+  <section class="stage" aria-label="Video preview"></section>
+  <form class="panel" id="form" autocomplete="off">
+    <div class="lead"><h1>Two paths meet</h1><p>Two people set off from different cities and arrive together. For weddings, reunions and friends.</p></div>
+    <div class="intro" id="intro"></div>
+    <fieldset class="who"><legend>First traveller</legend><div id="a"></div></fieldset>
+    <fieldset class="who"><legend>Second traveller</legend><div id="b"></div></fieldset>
+    <fieldset><legend>Where they meet</legend>
+      <div id="meet"></div>
+      <p class="hint warn" id="meetNote" role="status"></p>
+      <p class="hint" id="info" role="status"></p>
+      <div class="checks"><label><input type="checkbox" id="onwardOn"> Travel on together afterwards</label></div>
+      <div id="onward" class="route" hidden></div>
+      <p class="hint">In the video, whoever starts further west is on the left.</p>
+    </fieldset>
+    <fieldset><legend>Words</legend>
+      <label for="title">Title at the start</label><input type="text" id="title" maxlength="60" placeholder="Leave empty for no title">
+      <label for="date">Date</label><input type="date" id="date">
+      <label for="message">Message at the end</label><textarea id="message" rows="3" maxlength="160" placeholder="Leave empty for no message"></textarea>
+    </fieldset>
+    <fieldset><legend>Colours</legend><div class="looks" id="pairs" role="group" aria-label="Colour pairs"></div><p class="hint warn" id="colorNote" role="status"></p></fieldset>
+    <fieldset><legend>Show in the video</legend>
+      <div class="checks" id="shows"></div>
+      <span class="lab" id="unitL">Distance in</span><div class="seg" id="unit" role="radiogroup" aria-labelledby="unitL"></div>
+    </fieldset>
+    <div id="common"></div>
+    <div id="undoBar" role="status" hidden><span id="undoText"></span><button type="button" id="undo">Undo</button></div>
+  </form>
+</main>
+<script type="module" src="/src/meet/app.js"></script>
+</body>
+</html>

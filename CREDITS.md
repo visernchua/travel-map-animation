@@ -10,9 +10,14 @@ This project's own code is under the [MIT licence](LICENSE). It is built on the 
 | Cities | [Natural Earth](https://www.naturalearthdata.com/) populated places | Public domain |
 | Airport codes, and smaller places with an airport | [OurAirports](https://ourairports.com/data/) | Public domain |
 | Country flags | [flag-icons](https://github.com/lipis/flag-icons) | MIT |
-| Lettering | [Barlow and Barlow Condensed](https://github.com/jpt/barlow), packaged by [Fontsource](https://fontsource.org/) | SIL Open Font License 1.1 |
+| Lettering on every page | [Barlow and Barlow Condensed](https://github.com/jpt/barlow), packaged by [Fontsource](https://fontsource.org/) | SIL Open Font License 1.1 |
+| Lettering on Two paths meet | [Archivo](https://fonts.google.com/specimen/Archivo), packaged by Fontsource | SIL Open Font License 1.1 |
+| Lettering on Life map | [Caprasimo](https://fonts.google.com/specimen/Caprasimo) and [Shantell Sans](https://fonts.google.com/specimen/Shantell+Sans), packaged by Fontsource | SIL Open Font License 1.1 |
+| Lettering on Explorer map | [IM Fell types](https://fonts.google.com/?query=IM+Fell), [Jacques Francois Shadow](https://fonts.google.com/specimen/Jacques+Francois+Shadow) and [EB Garamond](https://fonts.google.com/specimen/EB+Garamond), packaged by Fontsource | SIL Open Font License 1.1 |
 
-Borders follow Natural Earth, which shows who controls an area in practice. They are not a statement on any territorial claim.
+Borders follow Natural Earth, which shows who controls an area in practice. They are not a statement on any territorial claim. Fill the world counts the 193 member states of the United Nations and its two observer states, and follows the UN's list where Natural Earth draws an area separately, such as Crimea, Somaliland and Northern Cyprus. Other places can be filled in, and are shown as also visited.
+
+The mountains, rivers and deserts on Explorer map were placed by hand from general knowledge. They are decoration, not a survey.
 
 ## Code
 
@@ -25,4 +30,4 @@ Borders follow Natural Earth, which shows who controls an area in practice. They
 
 All of these are used unmodified.
 
-The music, travel sounds, vehicles and globe styling were made for this project and are covered by its MIT licence.
+The music, travel sounds, vehicles, globe styling, drawn map and example postcards were made for this project and are covered by its MIT licence.

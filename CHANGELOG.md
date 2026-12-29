@@ -1,6 +1,20 @@
 # Changelog
 
-What changed in each version. Versions follow [Semantic Versioning](https://semver.org/): fixes raise the last number, new features the middle one, and changes that need action from people running their own copy raise the first.
+What changed in each version. Versions follow [Semantic Versioning](https://semver.org/): fixes raise the last number, new features the middle one, and big steps, or changes that need action from people running their own copy, raise the first.
+
+## 2.0.0 (2026-12-29)
+
+A new name, **VS Travel Animation**, and five new kinds of video. What you made in version 1 still opens.
+
+- **Year in travel:** every trip of a year in date order. Each month has its own colour, and the film ends on your totals.
+- **Two paths meet:** two people set off from different cities and arrive together, while the distance between them counts down to zero.
+- **Life map:** the places someone has lived, with the years counting up and up to 4 photos at each home.
+- **Fill the world:** every country you have been to fills with its own flag, beside a count out of 195.
+- **Explorer map:** one trip on a hand-drawn expedition map, with a red line that grows as you travel.
+- A menu to move between the pages, and a fifth look, Plaster, for a single trip.
+- Fixed: on long trips the length slider lost its coloured part.
+
+If you run your own copy, there is nothing to change: get the new code and run `npm run deploy`. Your site keeps its address. The zip below is now called `vs-travel-animation`.
 
 ## 1.0.0 (2026-12-29)
 

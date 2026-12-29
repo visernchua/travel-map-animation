@@ -1,9 +1,9 @@
 {
-  "name": "travel-map-animation",
+  "name": "vs-travel-animation",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Turn a list of cities into a 3D travel map video, in the browser.",
+  "description": "Turn your trips into animated map videos, in the browser.",
   "license": "MIT",
   "homepage": "https://travel-map-animation.vs-ai-tech.com/",
   "repository": {
@@ -22,8 +22,16 @@
     "licenses": "node tools/licenses.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
     "@fontsource/barlow": "^6.0.1",
     "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/caprasimo": "^6.0.0",
+    "@fontsource/eb-garamond": "^6.0.1",
+    "@fontsource/im-fell-double-pica": "^6.0.0",
+    "@fontsource/im-fell-dw-pica-sc": "^6.0.0",
+    "@fontsource/im-fell-english": "^6.0.0",
+    "@fontsource/jacques-francois-shadow": "^6.0.0",
+    "@fontsource/shantell-sans": "^6.0.1",
     "@mediabunny/aac-encoder": "^1.66.8",
     "mediabunny": "^1.66.8",
     "three": "^0.160.1",

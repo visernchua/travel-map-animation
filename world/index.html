@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fill the world | VS Travel Animation</title>
+<meta name="description" content="Tick the countries you have been to and get a video of the globe filling with their flags, with a count out of 195.">
+<meta property="og:title" content="Fill the world">
+<meta property="og:description" content="Tick the countries you have been to and get a video of the globe filling with their flags, with a count out of 195.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2f5bc4">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/world/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">VS Travel Animation</a>
+  <nav aria-label="Kinds of video">
+    <a href="/">One trip</a>
+    <a href="/year/">Year in travel</a>
+    <a href="/meet/">Two paths meet</a>
+    <a href="/life/">Life map</a>
+    <a href="/world/" aria-current="page">Fill the world</a>
+    <a href="/explorer/">Explorer map</a>
+  </nav>
+</header>
+<main>
+  <section class="stage" aria-label="Video preview"></section>
+  <form class="panel" id="form" autocomplete="off">
+    <div class="lead"><h1>Fill the world</h1><p>Every country you have been to fills with its own flag, beside a count out of 195.</p></div>
+    <fieldset><legend>Where you have been</legend>
+      <p class="example" id="example"><span>This list is an example.</span> <button type="button" id="fresh">Start your own</button></p>
+      <label for="find">Find a country</label>
+      <div class="find"><input type="text" id="find" placeholder="Type a name, press Enter to add it" spellcheck="false" enterkeyhint="done" aria-describedby="findInfo"><button type="button" id="findClear" aria-label="Clear the search" hidden>×</button></div>
+      <p class="hint" id="findInfo" role="status"></p>
+      <div class="picker" id="picker"></div>
+      <details class="paste" id="paste"><summary>Paste a list of names</summary>
+        <label class="sr" for="pasteText">Names of countries</label><textarea id="pasteText" rows="4" placeholder="Japan, Peru, Kenya. One per line works too."></textarea>
+        <button type="button" id="pasteAdd">Add these countries</button><p class="hint" id="pasteInfo" role="status"></p></details>
+      <p class="hint">Counted: the 193 member states of the United Nations and its two observer states, the Holy See (Vatican City) and Palestine. That makes 195. Other places can be filled in too and are shown as also visited.</p>
+    </fieldset>
+    <fieldset><legend>In this order <output id="total"></output></legend>
+      <label for="home">Home country</label><select id="home"></select>
+      <p class="hint" id="info" role="status"></p>
+      <ol class="order" id="order" aria-label="Countries in the order of the video"></ol>
+      <button type="button" id="clear">Remove all</button>
+    </fieldset>
+    <fieldset><legend>On the video</legend>
+      <label for="title">Title</label><input type="text" id="title" maxlength="60" placeholder="No title">
+      <div class="checks two" id="checks"></div>
+    </fieldset>
+    <div id="common"></div>
+    <div class="undo" id="undo" role="status" hidden><span id="undoText"></span><button type="button" id="undoGo">Undo</button></div>
+  </form>
+</main>
+<script type="module" src="/src/world/app.js"></script>
+</body>
+</html>

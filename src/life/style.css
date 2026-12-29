@@ -1,0 +1,35 @@
+@import '@fontsource/caprasimo/index.css';@import '@fontsource/shantell-sans/500.css';@import '@fontsource/shantell-sans/600.css';
+/* Life map: the page around the red door */
+:root{--panel:light-dark(#fffdfb,#2b1020);--ink:light-dark(#3d1029,#ffeadb);--soft:light-dark(#7a5063,#d3aab4);--line:light-dark(#e3cdc9,#64384f);--field:light-dark(#fff,#1f0a17);--go:#c93a1d;--mark:light-dark(#c93a1d,#ff9474);--stage:#f6b48f;--stageInk:#3d1029}
+.lead h1,legend,h2{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400}
+.lead h1{font-size:28px}legend{font-size:20px;line-height:1.1}h2{font-size:27px}
+label small{font-size:14px;font-weight:400;color:var(--soft);margin-left:4px}
+input[type=range]{--rail:light-dark(#b0929a,#85606f)}
+.note{font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.note:empty{display:none}.note button{color:var(--ink)}
+
+/* homes: one row each, tied together by the thread */
+#places{list-style:none;margin:0;padding:0}
+#places>li{position:relative}
+#places>li:not(:last-child)::before{content:"";position:absolute;left:12px;top:26px;bottom:-26px;border-left:3px solid #efb71f}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center}
+.open{display:grid;grid-template-columns:27px 48px minmax(0,1fr) auto 20px;align-items:center;gap:8px;width:100%;min-height:52px;padding:0 6px 0 0;border:0;text-align:left;border-radius:6px}
+.open .roof{width:27px;height:27px;fill:var(--mark);background:var(--panel);z-index:1}
+.open .yr{font-weight:600;font-variant-numeric:tabular-nums}.open .yr.none{color:var(--mark);font-weight:500}
+.open .who{display:flex;align-items:center;gap:9px;font-weight:500}.open .who b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.open small{font-size:14px;color:var(--soft);white-space:nowrap}
+.open .turn{width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.open[aria-expanded=true] .turn{transform:rotate(180deg)}
+.head .x{width:44px;margin:0;color:var(--soft)}
+@media(hover:hover){.open:hover{border:0;background:color-mix(in srgb,var(--mark) 9%,transparent)}.open:hover .roof{background:none}}
+.body{padding:0 0 18px 35px}.body label:first-child,.body .pair label{margin-top:4px}.body .pair{margin-top:12px}
+.year{font-variant-numeric:tabular-nums}
+.thumbs{padding:0;gap:8px}.thumbs canvas{display:block;width:100%;height:100%}.thumbs button,.addPic{width:64px;height:64px}
+.addPic{position:relative;display:grid;place-items:center;margin:0;border:1px dashed var(--soft);border-radius:6px;font-size:14px;font-weight:500;line-height:1.15;text-align:center;cursor:pointer}
+.addPic.wide{width:auto;height:46px;padding:0 16px;font-size:16px}
+.addPic input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.addPic:focus-within{outline:3px solid var(--mark);outline-offset:2px}
+.body .swap{margin-top:14px;width:100%}
+.undo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding-left:35px;font-size:15px;color:var(--soft)}.undo button{color:var(--ink)}.body .undo,.note .undo{padding-left:0}
+#add{margin-top:10px}#add label{margin-top:6px}
+.tick,.checks label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;cursor:pointer}#ending{margin-top:8px}#endBox{max-width:170px}#endBox label{margin-top:4px}
+.checks.two{grid-template-columns:1fr 1fr;margin-top:0;column-gap:12px}
+#sums{padding:2px 0 6px}#sums .lab{margin-top:10px;margin-bottom:2px}#unitBox .lab{margin-bottom:6px}
+#suggest{width:100%;margin-top:8px}
