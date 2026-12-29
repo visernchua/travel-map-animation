@@ -1,15 +1,16 @@
-/* The page around a film: loading, preview, player, sound, export and saving. Five pages use it, each with its own film and fields; the first page (main.js) has its own.
+/* The page around a film: loading, preview, player, sound, export and saving. Every page but the first uses it, each with its own film and fields; the first page (main.js) has its own.
 
    const shell = await boot({ key, film, defaults, ready, name })
-   film      { duration, least, render(t, ctx), timing, page?(t) }
+   film      { duration, least, render(t, ctx), timing, page?(t), credit? }
              render draws second t on a canvas of any size, and depends on nothing but t and the settings: the export draws every frame in turn, the player jumps about.
              timing = { T, legs: [{ t0, t1, mode, side }], pings: [{ t, step }] } drives the travel sounds. page(t) may tint the page: { bg, ink }.
+             timing.walk = [{ t0, t1, high, night }] adds footsteps. credit: words that the makers of the map data ask to see in the video; they are shown at its end.
    defaults  the page's own settings; they join the shared ones in shell.st and are saved in this browser under `key`
    ready     called once the globe and cities are loaded; draw the fields, set up the film, then call shell.refresh()
    name      () => words for the file name
    Set shell.onChange to redo the film when a shared setting changes, and shell.onStale for changes made during an export. */
 import { count, counting } from './count.js';
-import { CARD, drawEndCard } from './endcard.js';
+import { CARD, drawCredit, drawEndCard } from './endcard.js';
 import { canExport, exportVideo } from './exporter.js';
 import { G, init } from './globe.js';
 import { connect, renderMix } from './mix.js';
@@ -18,6 +19,7 @@ import { TUNES, tune } from './music.js';
 import { $, clockText, el, fill, flagOf, loadData, picture, still } from './page.js';
 import { indexCities, norm, parseRoute, search } from './places.js';
 import { RATE, renderTravel } from './sound.js';
+import { addSteps } from './steps.js';
 import { getFile, putFile } from './store.js';
 export { $, el, fill, flagOf, picture, still };
 
@@ -67,7 +69,7 @@ export async function boot({ key, film, defaults = {}, ready, name = () => key }
 
   // What is played and exported: the film, then the end card if it is wanted.
   const total = () => film.duration + (st.endCard ? CARD : 0), colours = () => film.page?.(film.duration) ?? (s => ({ bg: s.getPropertyValue('--stage').trim(), ink: s.getPropertyValue('--stageInk').trim() }))(getComputedStyle(document.documentElement));
-  const frame = (x, c) => { film.render(Math.min(x, film.duration), c); if (x > film.duration) drawEndCard(c, x - film.duration, colours()); };
+  const frame = (x, c) => { film.render(Math.min(x, film.duration), c); if (x > film.duration) drawEndCard(c, x - film.duration, colours()); if (film.credit) drawCredit(c, film.credit, { x: x - film.duration, left: total() - x, card: st.endCard, ...colours() }); };
 
   /* ---------- sound ---------- */
   let actx = null, live = null, turn = 0, later = 0, soundKey = '', soundJob = null;
@@ -77,7 +79,7 @@ export async function boot({ key, film, defaults = {}, ready, name = () => key }
     return soundJob = (async () => {
       const b = tm.legs?.length ? await renderTravel(tm) : new AudioBuffer({ length: Math.ceil(tm.T * RATE), numberOfChannels: 2, sampleRate: RATE }), scale = [67, 69, 71, 74, 76];
       for (const p of tm.pings || []) { const m = scale[p.step % 5] + 12 * Math.min(2, Math.floor(p.step / 5)), hz = 440 * 2 ** ((m - 69) / 12), i0 = Math.round(p.t * RATE); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c), n = Math.min(d.length - i0, RATE * 1.6); for (let i = 0; i < n; i++) { const x = i / RATE; d[i0 + i] += (p.vol || .3) * Math.min(1, i / 120) * (Math.sin(6.2832 * hz * x) * Math.exp(-3.2 * x) + .35 * Math.sin(6.2832 * 2 * hz * x) * Math.exp(-6 * x)); } } }
-      return b;
+      addSteps(b, tm); return b;
     })().catch(e => { console.warn(e); soundKey = ''; return null; });
   }
   const parts = async () => ({ travel: await travel(), music: st.music === 'own' ? song : st.music === 'none' ? null : tune(st.music), start: st.music === 'own' ? st.musicStart : 0, T: total(), travelVol: st.travelVol / 100, musicVol: st.musicVol / 100 });

@@ -2,7 +2,7 @@
 import { execFile } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-const NAME = 'travel-map-animation-counts', PAGES = { trip: 'One trip', year: 'Year in travel', meet: 'Two paths meet', life: 'Life map', world: 'Fill the world', explorer: 'Explorer map' }, THINGS = { visit: 'Visits', open: 'Opened', made: 'Made', saved: 'Saved', shared: 'Shared' };
+const NAME = 'travel-map-animation-counts', PAGES = { trip: 'One trip', door: 'Door to door', trek: 'Trek', year: 'Year in travel', meet: 'Two paths meet', life: 'Life map', world: 'Fill the world', explorer: 'Explorer map', marathons: 'World marathons', malaysia: 'Malaysian races' }, THINGS = { visit: 'Visits', open: 'Opened', made: 'Made', saved: 'Saved', shared: 'Shared' };
 
 /** The report, from rows of { day, page, what, n }. */
 export function report(rows, days) {

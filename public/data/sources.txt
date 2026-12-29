@@ -1,0 +1,36 @@
+Where the files in this folder come from
+========================================
+
+They are not under this project's MIT licence. Each kind of data keeps its own.
+
+TRAILS, ROADS, RAILWAYS, COURSES AND CITY MAPS
+(trek/*.json, door/*.json, race/courses.json, and the maps in race/putrajaya, kl, london,
+vienna and boston)
+Contain information from OpenStreetMap, (c) OpenStreetMap contributors, made available
+under the Open Database License 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+Anyone may use and change these lines and shapes, but must credit OpenStreetMap and share
+changed data under the same licence. Roads were traced with OSRM (https://project-osrm.org/).
+More: https://www.openstreetmap.org/copyright
+
+HEIGHTS
+Most come from Terrain Tiles (https://registry.opendata.aws/terrain-tiles/), which holds:
+- SRTM, GMTED2010 and 3DEP: courtesy of the U.S. Geological Survey.
+- ETOPO1: courtesy of the U.S. National Oceanic and Atmospheric Administration.
+- EU-DEM (treks in Europe): produced using Copernicus data and information funded by the
+  European Union.
+- LiDAR (London): (c) Environment Agency copyright and/or database right 2015. All rights
+  reserved. Contains public sector information licensed under the Open Government Licence.
+- Digitales Gelaendemodell (Vienna): (c) offene Daten Oesterreichs.
+Heights for Kinabalu, Nepal, the Jungfrau, Bukit Lagong and Gunung Datuk: produced using
+Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH
+2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+RACE LISTS
+(race/races-malaysia-2026.json and race/races-world-2026.json)
+Collected for this project on 29 December 2026 from organisers, results, news and race
+calendars, most of the world list from the results published by AIMS
+(https://aims-worldrunning.org/results.html). They hold facts only: names, dates, places,
+distances and a link. The names of the races belong to their organisers, who are not
+connected with this project.
+
+For making videos, not for finding your way.

@@ -1,0 +1,31 @@
+@import '@fontsource/saira-extra-condensed/600.css';@import '@fontsource/saira-extra-condensed/700.css';@import '@fontsource/saira-extra-condensed/800.css';
+/* Race recaps: the race list. Everything else is in src/style.css. */
+:root{--panel:light-dark(#fff,#1f1310);--ink:light-dark(#1c1412,#f8ece2);--soft:light-dark(#6a5852,#c2a99e);--line:light-dark(#dccdc6,#4b322a);--field:light-dark(#fff,#160c0a);--go:#b0341c;--mark:light-dark(#b0341c,#ff9678);--stage:#a93018;--stageInk:#fff7ec;--road:light-dark(#1546b8,#8fb0ff);--trail:light-dark(#0b7f43,#5fd394)}
+legend,h2,summary{font-family:"Saira Extra Condensed","Barlow Condensed",sans-serif}
+legend{font-weight:800;font-size:25px}h2{font-weight:800}
+input[type=range]{--rail:light-dark(#a08c85,#7c6259)}
+input[type=search]{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:0 12px;font-size:16px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.filters select:last-child{grid-column:1/-1}
+#races{max-height:400px;overflow-y:auto;margin-top:10px;border:1px solid var(--line);border-radius:8px;overscroll-behavior:contain}
+#races h3{position:sticky;top:0;z-index:1;margin:0;padding:6px 12px;background:var(--stage);color:var(--stageInk);font:800 20px/1.1 "Saira Extra Condensed","Barlow Condensed",sans-serif}
+#races .race{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 11px;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;margin:0;font-weight:400;align-items:start}
+#races .race:last-child{border-bottom:0}
+#races .race input{margin-top:2px}
+#races b{display:block;font-weight:600;line-height:1.25}
+#races small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
+#races .km{font:800 23px/1 "Saira Extra Condensed","Barlow Condensed",sans-serif;color:var(--road);white-space:nowrap;text-align:right}
+#races .trail .km{color:var(--trail)}
+#races .km small{font:500 13px/1.3 Barlow,Arial,sans-serif}
+#races .extra{grid-column:1/-1;display:grid;grid-template-columns:minmax(82px,auto) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}#races .extra>:not(input,select){grid-column:1/-1}
+#races .extra input[type=text]{width:100%;height:44px;padding:0 9px}#races .extra select{width:100%;height:44px;padding:0 6px}#races .extra:not(:has(select)){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#races .extra .pace{margin-top:-3px}#races .extra .pace:empty,#races .extra>[role=status]:empty{display:none}#races .extra>[role=status]{flex-basis:100%;color:var(--mark)}
+#races .route{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px}#races .route>span:first-child{flex:1 1 100%}
+#races .route .file{position:relative;display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 12px;border:1px solid var(--line);border-radius:6px;font-size:15px;cursor:pointer}#races .route .file:focus-within{outline:3px solid var(--mark);outline-offset:2px}
+#races .extra a,#races .extra button{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:inherit}
+#races p{margin:0;padding:16px 12px;color:var(--soft)}
+summary{font-weight:700;font-size:20px;min-height:44px;display:flex;align-items:center;cursor:pointer;margin-top:8px}
+summary::before{content:"+";width:24px;font-size:26px}details[open] summary::before{content:"−"}
+details .pair label{margin-top:6px}details>button{width:100%;margin-top:12px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;cursor:pointer}.checks.two{grid-template-columns:1fr 1fr;margin-top:0;column-gap:12px}
+.sources{font-size:14px;padding-bottom:26px}
+.tick{display:flex;align-items:center;gap:10px;min-height:44px;margin:6px 0 0;cursor:pointer}
+#races input[aria-invalid=true]{border-color:var(--mark);box-shadow:0 0 0 1px var(--mark)}

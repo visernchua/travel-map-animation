@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-place="world">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World marathons 2026 | VS Travel Animation</title>
+<meta name="description" content="A video recap of 177 marathons around the world in 2026, or of the ones you ran, with your times, bib numbers and GPX routes.">
+<meta property="og:title" content="World marathons 2026">
+<meta property="og:description" content="A video recap of 177 marathons around the world in 2026, or of the ones you ran, with your times, bib numbers and GPX routes.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#a93018">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/race/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">VS Travel Animation</a>
+  <nav aria-label="Kinds of video">
+    <a href="/">One trip</a>
+    <a href="/door/">Door to door</a>
+    <a href="/trek/">Trek</a>
+    <a href="/year/">Year in travel</a>
+    <a href="/meet/">Two paths meet</a>
+    <a href="/life/">Life map</a>
+    <a href="/world/">Fill the world</a>
+    <a href="/explorer/">Explorer map</a>
+    <a href="/marathons/" aria-current="page">World marathons</a>
+    <a href="/malaysia/">Malaysian races</a>
+  </nav>
+  <a class="repo" href="https://github.com/visernchua/travel-map-animation" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
+</header>
+<main>
+  <section class="stage" aria-label="Video preview"></section>
+  <form class="panel" id="form" autocomplete="off">
+    <div class="lead"><h1>World marathons 2026</h1><p>Look back at the world’s marathons of 2026 on a globe, or at the ones you ran.</p></div>
+    <fieldset>
+      <legend>Video</legend>
+      <div class="seg" id="mode" role="radiogroup" aria-label="What the video shows"></div>
+      <p class="hint" id="modeInfo" role="status"></p>
+      <label class="tick"><input type="checkbox" id="follow"><span>Follow the routes in detail</span></label>
+      <p class="hint" id="followInfo"></p>
+      <label for="title">Title</label><input id="title" type="text" maxlength="50">
+      <label for="sub">Line under the title</label><input id="sub" type="text" maxlength="60" placeholder="For example, your name or your club">
+    </fieldset>
+    <fieldset>
+      <legend>Races</legend>
+      <input id="find" type="search" aria-label="Find a marathon, city or country" placeholder="Find a marathon, city or country">
+      <div class="filters"><select id="state" aria-label="Country"><option value="">All countries</option></select></div>
+      <p class="hint" id="count" role="status"></p>
+      <p class="hint">Tick a race to add your time, bib number and route. Export the route from Garmin or Strava as a GPX file: it stays on this device.</p>
+      <div id="races" tabindex="0" role="region" aria-label="Race list"></div>
+      <details id="more"><summary>Add a race that is missing</summary>
+        <label for="newName">Name</label><input id="newName" type="text" maxlength="50">
+        <div class="pair"><div><label for="newDate">Date</label><input id="newDate" type="date" min="2026-01-01" max="2026-12-31"></div><div><label for="newKm">Distance in km</label><input id="newKm" type="text" inputmode="decimal" maxlength="6"></div></div>
+        <span class="lab">Nearest town</span><div id="newTown"></div>
+        <p class="hint warn" id="newInfo" role="status"></p><button type="button" id="newAdd">Add race</button>
+      </details>
+    </fieldset>
+    <fieldset>
+      <legend>Show in the video</legend><div class="checks two" id="checks"></div></fieldset>
+    <div id="common"></div>
+    <p class="hint sources">Dates of the 2026 races were collected on 29 December 2026: most from the results published by <a href="https://aims-worldrunning.org/results.html" target="_blank" rel="noopener">AIMS</a>, the rest from news and results pages. Many marathons are missing. Courses and city maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>: they may differ from the 2026 course. Heights from <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>: 3DEP courtesy of the U.S. Geological Survey (Boston), Environment Agency LiDAR under the Open Government Licence (London) and offene Daten Österreichs, Digitales Geländemodell (Vienna). The Jungfrau: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved.</p>
+  </form>
+</main>
+<script type="module" src="/src/race/app.js"></script>
+</body>
+</html>

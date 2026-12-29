@@ -1,0 +1,26 @@
+@import '@fontsource/national-park/500.css';@import '@fontsource/national-park/600.css';@import '@fontsource/national-park/700.css';@import '@fontsource/national-park/800.css';
+/* Trek: the page around the trail signs. --sign and --on follow the chosen trek. */
+:root{--panel:light-dark(#fff,#14201a);--ink:light-dark(#17241c,#f2efe2);--soft:light-dark(#56645a,#a9b7ab);--line:light-dark(#cbd3cb,#34453a);--field:light-dark(#fff,#0d1711);--go:#c62a1c;--mark:light-dark(#c62a1c,#ff8a70);--stage:#f7a823;--stageInk:#1b2b1f}
+legend,h2,.panel button b{font-family:"National Park","Barlow Condensed",sans-serif}
+legend{font-weight:700;font-size:21px}h2{font-weight:700}
+input[type=range]{--rail:light-dark(#8d998f,#64766a)}
+#treks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#treks button{display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;text-align:left;border:0;border-radius:8px;background:var(--a);color:var(--b);min-height:112px}
+#treks button svg{display:block;width:100%;height:36px;margin-top:auto}
+#treks b{display:block;padding:9px 9px 0;font-weight:700;font-size:15px;line-height:1.12}
+#treks small{display:block;padding:2px 9px 3px;font-size:13px;font-weight:500;line-height:1.25}
+#treks button[aria-checked=true]{outline:3px solid var(--ink);outline-offset:2px}
+#treks button:focus-visible{outline:3px solid var(--mark);outline-offset:4px}
+.tick,.checks label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;cursor:pointer}
+.checks.two{grid-template-columns:1fr 1fr;margin-top:0;column-gap:12px}
+.ride{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+#stops{list-style:none;margin:0 0 6px;padding:0}
+#stops li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:50px}
+#stops input[type=text]{height:42px}
+#stops small{font-size:14px;color:var(--soft);text-align:right;line-height:1.2;min-width:62px;font-variant-numeric:tabular-nums}
+#stops li:not(:has(input:checked)) input[type=text]{color:var(--soft)}
+#dawnBox{margin-top:4px}
+#reset{width:100%}
+.three{margin-top:10px}.three .lab{margin-top:0}
+.sources{font-size:14px;padding-bottom:26px}
+#stops li::after,#stops li::before{display:none}

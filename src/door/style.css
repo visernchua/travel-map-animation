@@ -1,0 +1,18 @@
+/* Door to door: the itinerary */
+#treks.trips{grid-template-columns:1fr 1fr}
+#treks.trips button{min-height:76px;padding-bottom:9px}
+#treks.trips b{font-size:16px}
+label small{font-size:14px;font-weight:400;color:var(--soft)}
+#plan{list-style:none;margin:0;padding:0}
+#plan>li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;padding-bottom:18px}
+#plan>li:not(:last-child)::before{content:"";position:absolute;left:20px;top:44px;bottom:0;border-left:3px solid var(--line)}
+#plan .face{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--on)}
+#plan .face svg{width:25px;height:25px;fill:currentColor}
+#plan h3{font:700 17px/1.2 "National Park","Barlow Condensed",sans-serif;margin:3px 0 0}
+#plan p{margin:0;font-size:15px;color:var(--soft)}
+#plan .line{display:grid;grid-template-columns:minmax(0,1fr) 44px 32px;gap:6px;align-items:center;margin-top:8px}
+#plan .line.end{grid-template-columns:minmax(0,1fr) 44px}
+#plan .seg{margin-top:8px}
+.nights{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px}
+.nights button{width:44px;padding:0;font-size:20px}.nights output{min-width:74px;text-align:center}
+#plan .tick{margin-top:2px}

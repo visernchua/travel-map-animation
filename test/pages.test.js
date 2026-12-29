@@ -11,7 +11,7 @@ const file = f => new URL('../' + f, import.meta.url), read = f => readFileSync(
 const cities = indexCities(JSON.parse(read('public/cities.json'))), C = (n, k) => cities.find(c => c.name === n && (!k || c.country === k)), KL = C('Kuala Lumpur');
 
 describe('the pages', () => {
-  const PAGES = ['', 'year/', 'meet/', 'life/', 'world/', 'explorer/'], html = Object.fromEntries(PAGES.map(p => [p, read(p + 'index.html')])), nav = p => html[p].match(/<nav[\s\S]*<\/nav>/)[0];
+  const PAGES = ['', 'door/', 'trek/', 'year/', 'meet/', 'life/', 'world/', 'explorer/', 'marathons/', 'malaysia/'], html = Object.fromEntries(PAGES.map(p => [p, read(p + 'index.html')])), nav = p => html[p].match(/<nav[\s\S]*<\/nav>/)[0];
   test('all carry the name and the same menu, with themselves marked', () => {
     for (const p of PAGES) {
       assert.match(html[p], /<title>[^<]*VS Travel Animation<\/title>/); assert.equal(nav(p).replace(' aria-current="page"', ''), nav('').replace(' aria-current="page"', ''), p);

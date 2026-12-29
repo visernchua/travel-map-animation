@@ -8,11 +8,11 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--panel);color:var(--ink);font:16px/1.45 Barlow,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
-header{display:flex;align-items:center;gap:4px 28px;flex:none;min-height:52px;padding:0 20px;border-bottom:1px solid var(--line)}
+header{display:flex;align-items:center;gap:4px 24px;flex:none;min-height:52px;padding:0 20px;border-bottom:1px solid var(--line)}
 .brand{font:700 26px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0;color:inherit;text-decoration:none;white-space:nowrap}
 nav{display:flex;align-self:stretch;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav a{display:flex;align-items:center;flex:none;min-height:52px;padding:0 10px;color:var(--soft);font-weight:500;text-decoration:none;box-shadow:inset 0 -3px transparent}
+nav a{display:flex;align-items:center;flex:none;min-height:52px;padding:0 8px;color:var(--soft);font-weight:500;text-decoration:none;box-shadow:inset 0 -3px transparent}
 nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--mark)}
 @media(hover:hover){nav a:hover{color:var(--ink)}}
 nav a:focus-visible{outline-offset:-3px}
@@ -116,8 +116,8 @@ dialog p{margin:10px 0}#saveInfo:empty{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}
 
-@media(max-width:1020px){ /* the menu gets a row of its own */
-  header{flex-wrap:wrap;padding:4px 0 0}.brand{padding:0 16px}.repo{margin-right:16px}nav{order:1;width:100%;padding:0 6px}nav a{min-height:44px}
+@media(max-width:1410px){ /* the menu gets a row of its own */
+  header{flex-wrap:wrap;padding:4px 0 0}.brand{padding:0 16px}.repo{margin-right:16px}nav{order:1;width:100%;padding:0 8px}nav a{min-height:44px}
 }
 @media(max-width:900px){
   html,body{height:auto}

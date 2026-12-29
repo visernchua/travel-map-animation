@@ -112,7 +112,7 @@ const tubeMat = kind => new THREE.ShaderMaterial({ transparent: true, side: kind
 export function init(world, rows) {
   gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   gl.setPixelRatio(1); gl.setClearAlpha(0); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
-  scene = G.scene = new THREE.Scene(); cam = G.cam = new THREE.PerspectiveCamera(32, 1, .01, 20); G.canvas = gl.domElement;
+  G.gl = gl; scene = G.scene = new THREE.Scene(); cam = G.cam = new THREE.PerspectiveCamera(32, 1, .01, 20); G.canvas = gl.domElement;
   hemi = new THREE.HemisphereLight('#ffffff', '#b8c4c8', 1.55); sun = new THREE.DirectionalLight('#fff6e6', 2.35);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .002; sun.shadow.radius = 3;
   scene.add(hemi, sun, sun.target);

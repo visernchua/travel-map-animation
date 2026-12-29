@@ -1,25 +1,30 @@
 # VS Travel Animation
 
-Turn your trips into animated map videos. Fly, take the train, drive or sail between cities, add your photos and music, then save it as an MP4.
+Turn your trips, treks and races into animated map videos. Fly, take the train, drive or sail between cities, walk a mountain trail or run a marathon again, then save it as an MP4.
 
 **[Try the live demo](https://travel-map-animation.vs-ai-tech.com/)**
 
-[![Six frames, one from each kind of video: a trip on a yellow globe, a year of coloured routes, two travellers 7,035 km apart, a photo of a harbour beside a red door, North America filled with flags, and an old map with a steam train](docs/preview.jpg)](https://travel-map-animation.vs-ai-tech.com/)
+[![Nine frames from nine kinds of video: a trip on a yellow globe, a year of coloured routes, two travellers 7,035 km apart, a photo of a harbour beside a red door, North America filled with flags, an old map with a steam train, a hiker climbing a green mountain, a train crossing the Alps, and a runner on a 3D map of London](docs/preview.jpg)](https://travel-map-animation.vs-ai-tech.com/)
 
-## Six kinds of video
+## Ten kinds of video
 
 | Page | What it shows |
 | --- | --- |
 | **One trip** | Up to 31 stops on a 3D globe, with your photos at each one |
+| **Door to door** | A whole trip in one video: fly out, take the train or bus to the mountains, walk the trek and come home |
+| **Trek** | Twelve famous treks on 3D models of the real mountains, such as Everest Base Camp, the Tour du Mont Blanc, the Camino, Kinabalu and Fuji |
 | **Year in travel** | Every trip of a year in date order, with a colour for each month and your totals at the end |
 | **Two paths meet** | Two people setting off from different cities and arriving together, as the distance between them counts down to zero |
 | **Life map** | The places someone has lived, with the years counting up and photos at each home |
 | **Fill the world** | Every country you have been to filling with its own flag, beside a count out of 195 |
 | **Explorer map** | One trip on a hand-drawn expedition map, with a red line that grows as you travel |
+| **World marathons** | 177 marathons of 2026 on a globe, or the ones you ran, with your times, bib numbers and pace |
+| **Malaysian races** | The road races and trail runs held in Malaysia in 2026, or the ones you ran |
 
 - **Easy to fill in:** search by city or airport code. On One trip, Year in travel and Explorer map you can also type a whole trip, such as "Tokyo then train to Osaka".
+- **Your own race routes:** add the GPX file from your watch, and the video runs your route. A few big cities have 3D streets and buildings.
 - **Ready to post:** wide, tall or square, up to 4K, with travel sounds and three built-in tunes or your own music.
-- **Private:** everything runs in the browser. Photos, music and videos are never uploaded.
+- **Private:** everything runs in the browser. Photos, music, recorded routes and videos are never uploaded.
 - **End card:** videos close with a short "Made with" card, which you can turn off.
 
 ## Deploy your own copy
@@ -114,19 +119,22 @@ This starts the app on your computer and prints its address. It reloads as you e
 | File | What it does |
 | --- | --- |
 | `index.html`, `src/main.js`, `src/film.js` | One trip: the page, and its film |
-| `year/`, `meet/`, `life/`, `world/`, `explorer/` | The other five pages. Each has its code in the folder of the same name in `src/`: `app.js` is the fields, `film.js` is the film |
-| `src/shell.js`, `src/page.js` | What those five share: loading, preview, sound settings, export and saving |
+| `door/`, `trek/`, `year/`, `meet/`, `life/`, `world/`, `explorer/` | One page each, with its code in the folder of the same name in `src/`: `app.js` is the fields, `film.js` is the film |
+| `marathons/`, `malaysia/` | The two race pages, which share `src/race/` |
+| `src/trek/ground.js` | The 3D ground used by the trek, trip and race pages |
+| `public/data/` | Trails, heights, city maps and race lists. `sources.txt` says where they come from |
+| `src/shell.js`, `src/page.js` | What those pages share: loading, preview, sound settings, export and saving |
 | `src/globe.js`, `src/draw.js` | The 3D globe, camera, pins and lines, and the lettering on the video |
 | `src/vehicles.js`, `src/modes.js` | The airplane, train, car and ship |
 | `src/paths.js` | Finds routes over land and sea |
 | `src/timeline.js` | Decides when each part of One trip happens |
 | `src/places.js` | City search, and reading a trip from a sentence |
 | `src/photos.js`, `src/store.js` | Photos on the map, and keeping them in the browser |
-| `src/sound.js`, `src/music.js`, `src/mix.js` | Travel sounds, built-in tunes, and mixing them |
+| `src/sound.js`, `src/steps.js`, `src/music.js`, `src/mix.js` | Travel sounds, footsteps, built-in tunes, and mixing them |
 | `src/exporter.js`, `src/endcard.js` | Frame-by-frame MP4 export, and the card at the end |
 | `src/count.js`, `worker/count.js`, `tools/stats.mjs` | The optional visit count: what the pages send, what is stored, and the report |
 
-To add a page, copy one of the five, then list it in `vite.config.js` and in the menu of every page. The tests check that you did.
+To add a page, copy one of them, then list it in `vite.config.js` and in the menu of every page. The tests check that you did.
 
 GitHub runs the tests on every push and pull request.
 
@@ -145,10 +153,13 @@ GitHub then tests that version and publishes the release, with your notes and a 
 ## Good to know
 
 - Train, car and ship lines are likely routes over land and sea, not real railways, roads or shipping lanes. Their distances are estimates.
+- The treks and races are for making videos, not for finding your way. Trails, days and stops follow a common plan for each trek, and a marathon's course may differ from the one of 2026.
+- The race lists are of 2026 and are not complete. You can add a race that is missing on the page itself. For another year, add a list in `public/data/race/` and change `YEAR` in `src/race/app.js`.
+- Videos of treks and mapped courses end with a small credit to OpenStreetMap, whose data they show. Please leave it in when you share them.
 - Fill the world counts the 193 member states of the United Nations and its two observer states. Other places can be filled in too, and are shown as also visited. [CREDITS.md](CREDITS.md) says how borders are drawn.
 - Each page keeps what you enter in your browser, so clearing the site's data clears it too.
 - The built-in music and travel sounds are generated by the code. If you add your own music, make sure you have the right to share it.
 
 ## Licence
 
-[MIT](LICENSE). The map, flags, fonts and libraries have their own licences, listed in [CREDITS.md](CREDITS.md).
+[MIT](LICENSE). The maps, trails, flags, fonts and libraries have their own licences, listed in [CREDITS.md](CREDITS.md).

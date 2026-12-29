@@ -1,0 +1,15 @@
+/* Reading a recorded route: GPX, or TCX from Garmin. Everything happens in the browser. */
+const rad = Math.PI / 180, MOST = 900;
+const gap = (a, b) => 111200 * Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos(a.lat * rad));
+/** text → { lat, lon, ele: heights in m or null, sec: seconds since the start or null, km }. Throws an Error with words for the person when it can't. */
+export function readRoute(text) {
+  const doc = new DOMParser().parseFromString(text, 'text/xml'); if (doc.querySelector('parsererror')) throw Error('This is not a GPX or TCX file.'); const all = n => [...doc.getElementsByTagNameNS('*', n)], num = v => v == null || v === '' ? NaN : Number(v), inside = (e, n) => e.getElementsByTagNameNS('*', n)[0]?.textContent;
+  let p = (all('trkpt').length ? all('trkpt') : all('rtept')).map(e => ({ lat: num(e.getAttribute('lat')), lon: num(e.getAttribute('lon')), ele: num(inside(e, 'ele')), at: Date.parse(inside(e, 'time') || '') })); if (!p.length) p = all('Trackpoint').map(e => ({ lat: num(inside(e, 'LatitudeDegrees')), lon: num(inside(e, 'LongitudeDegrees')), ele: num(inside(e, 'AltitudeMeters')), at: Date.parse(inside(e, 'Time') || '') }));
+  p = p.filter(q => Math.abs(q.lat) <= 90 && Math.abs(q.lon) <= 180 && (q.lat || q.lon)); p = p.filter((q, i) => !(i && i < p.length - 1 && gap(p[i - 1], q) > 1000 && gap(q, p[i + 1]) > 1000 && gap(p[i - 1], p[i + 1]) < 300)); // a lone point far off is a lost signal
+  if (p.length < 10) throw Error('There is no recorded route in this file.'); const along = [0]; for (let i = 1; i < p.length; i++) along.push(along[i - 1] + gap(p[i - 1], p[i])); const far = along.at(-1); if (far < 500) throw Error('The route in this file is shorter than 500 m.'); if (far > 5e5) throw Error('The route in this file is longer than 500 km.');
+  const timed = p.every(q => q.at) && p.every((q, i) => !i || q.at >= p[i - 1].at) && p.at(-1).at > p[0].at, high = p.filter(q => Number.isFinite(q.ele)).length > p.length * .8; let last = p.find(q => Number.isFinite(q.ele))?.ele ?? 0; for (const q of p) q.ele = last = Number.isFinite(q.ele) ? q.ele : last;
+  const n = Math.min(MOST, Math.max(60, p.length)), out = { lat: [], lon: [], ele: high ? [] : null, sec: timed ? [] : null, km: Math.round(far / 10) / 100 }; let i = 0; for (let k = 0; k <= n; k++) { const d = far * k / n; while (i < along.length - 2 && along[i + 1] < d) i++; const x = Math.min(1, (d - along[i]) / (along[i + 1] - along[i] || 1)), a = p[i], b = p[i + 1], mid = f => a[f] + (b[f] - a[f]) * x; out.lat.push(+mid('lat').toFixed(6)); out.lon.push(+mid('lon').toFixed(6)); if (high) out.ele.push(mid('ele')); if (timed) out.sec.push(Math.round((mid('at') - p[0].at) / 100) / 10); }
+  if (high) { const e = out.ele, w = Math.max(1, Math.round(n / 150)); out.ele = e.map((_, j) => { let s = 0, c = 0; for (let q = Math.max(0, j - w); q <= Math.min(n, j + w); q++) { s += e[q]; c++; } return Math.round(s / c * 10) / 10; }); } return out;
+}
+/** Kilometres from where a route starts to a place. */
+export const startsFrom = (r, place) => gap({ lat: r.lat[0], lon: r.lon[0] }, place) / 1000;

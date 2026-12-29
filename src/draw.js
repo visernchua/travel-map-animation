@@ -3,7 +3,9 @@ import { MODES } from './modes.js';
 import { flagAt } from './flags.js';
 import { G, clamp, smooth } from './globe.js';
 export { flagAt };
-export const FACE = '"Barlow Condensed","Arial Narrow",sans-serif';
+export let FACE = '"Barlow Condensed","Arial Narrow",sans-serif';
+/** Use another typeface for everything on the picture. */
+export const setFace = f => { FACE = f; };
 export const unit = c => Math.min(c.canvas.width, c.canvas.height) / 1080;
 export const font = (c, px, w = 700, face = FACE) => { c.font = `${w} ${px}px ${face}`; };
 export const kmText = k => Math.round(k).toLocaleString('en-US') + ' km';

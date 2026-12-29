@@ -2,6 +2,20 @@
 
 What changed in each version. Versions follow [Semantic Versioning](https://semver.org/): fixes raise the last number, new features the middle one, and big steps, or changes that need action from people running their own copy, raise the first.
 
+## 3.0.0 (2026-12-29)
+
+Four new kinds of video, for treks, whole trips and races. What you made in earlier versions still opens.
+
+- **Trek:** twelve famous treks, walked stop by stop on a 3D model of the real mountain: Kinabalu, Everest Base Camp, Annapurna Base Camp, Mardi Himal, Manaslu, the Annapurna Circuit, Langtang, the Tour du Mont Blanc, the Camino, Rinjani, Fuji and Yushan. A height profile fills in as you walk.
+- **Door to door:** one video of a whole trip. Fly out, take the train or bus to the mountains, walk the trek and travel home, with the days counted along the way.
+- **World marathons:** look back at 177 marathons of 2026 on a globe, or fly from one of your own races to the next. The courses of London, Boston, Vienna and the Jungfrau are run in 3D.
+- **Malaysian races:** the same for the road races and trail runs held in Malaysia in 2026, on a relief map.
+- On both race pages you can add your finish time, bib number and pace, and the GPX file from your watch to run your own route again. One switch turns the routes off for the whole video, and each race has its own.
+- Videos that show OpenStreetMap data end with a small credit.
+- The menu has a row of its own on screens too narrow for ten names.
+
+If you run your own copy, there is nothing to change: get the new code and run `npm run deploy`. The new trails, heights and city maps add about 6 MB to the site. Each page loads only what it needs.
+
 ## 2.1.0 (2026-12-29)
 
 - Videos now end with a short card, "Made with VS Travel Animation", in the colours of the film. A tick box above **Export MP4** turns it off.

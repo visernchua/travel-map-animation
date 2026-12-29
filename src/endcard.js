@@ -11,6 +11,12 @@ const land = 'M14 32q6-12 15-14l5 7-7 6 3 9-8 9q-8-7-8-17zM40 20l9 5 4 13-6 13-9
 let shapes = null;
 const text = (c, s, x, y, px, weight, room) => { do c.font = `${weight} ${px}px ${FACE}`; while (c.measureText(s).width > room && (px *= .96) > 8); c.fillText(s, x, y); };
 
+/** A small credit for the map data: on the end card (x: seconds into it), or without one up the right edge for the film's last seconds (left: seconds still to go). */
+export function drawCredit(c, words, { x, left, card, bg, ink }) {
+  const W = c.canvas.width, H = c.canvas.height, u = Math.min(W, H) / 1080, k = card ? ramp(x, .8, 1.2) : ramp(-left, -3.2, -2.8); if (k <= 0) return;
+  c.save(); c.globalAlpha = k; c.font = `500 ${28 * u}px ${FACE}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = ink;
+  if (card) c.fillText(words, W / 2, H - 56 * u, W - 60 * u); else { const w = c.measureText(words).width + 30 * u; c.translate(W - 21 * u, H * .44); c.rotate(-Math.PI / 2); c.fillStyle = bg; c.beginPath(); c.roundRect(-w / 2, -21 * u, w, 42 * u, 8 * u); c.fill(); c.fillStyle = ink; c.fillText(words, 0, 0); } c.restore();
+}
 /** Draw second x of the card over the film's last frame. colours: { bg, ink }. */
 export function drawEndCard(c, x, { bg, ink }) {
   const W = c.canvas.width, H = c.canvas.height, u = Math.min(W, H) / 1080, cx = W / 2, cy = H / 2, open = ramp(x, 0, .6), room = W - 120 * u; shapes ??= { land: new Path2D(land), route: new Path2D(route) };
