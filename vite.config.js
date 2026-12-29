@@ -2,8 +2,8 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import { defineConfig } from "vite";
 import { countVisits } from "./tools/settings.mjs";
 
-// One page for each kind of video.
-const pages = ["", "door/", "trek/", "year/", "meet/", "homecoming/", "life/", "world/", "explorer/", "marathons/", "malaysia/"].map((p) => `${p}index.html`);
+// The front page, My trips, and one page for each kind of video.
+const pages = ["", "my-trips/", "trip/", "door/", "trek/", "year/", "meet/", "homecoming/", "life/", "world/", "explorer/", "marathons/", "malaysia/"].map((p) => `${p}index.html`);
 
 export default defineConfig({
   plugins: [cloudflare()],

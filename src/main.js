@@ -12,6 +12,7 @@ import { MAX_PHOTOS, preparePhoto } from './photos.js';
 import { MAX_LEGS, indexCities, norm, parseRoute, search } from './places.js';
 import { renderTravel } from './sound.js';
 import { getFile, keepOnly, putFile } from './store.js';
+import { bar, filled, prepare } from './mine.js';
 import { LONGEST, comfy, least } from './timeline.js';
 
 const view = $('view'), vctx = view.getContext('2d');
@@ -210,6 +211,7 @@ new ResizeObserver(size).observe(view);
 night.addEventListener('change', () => { if (Film.ready && !st.look && !exporting && route().length > 1) commit(false); });
 async function start() {
   try {
+    prepare(KEY);
     let old = {}; try { old = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { }
     for (const k in DEF) if (typeof old[k] === typeof DEF[k] || k === 'look' && Film.LOOKS[old[k]]) st[k] = old[k];
     if (!ASPECTS.some(a => a[0] === st.aspect)) st.aspect = DEF.aspect; if (!CAMS.some(a => a[0] === st.camera)) st.camera = DEF.camera; if (!TUNES[st.music] && st.music !== 'own') st.music = 'none'; st.length = Math.min(LONGEST, Math.max(6, st.length));
@@ -221,7 +223,7 @@ async function start() {
     }
     if (st.music === 'own') try { const f = await getFile('song'); if (!f) throw 0; await useSong(f, st.songName); } catch { st.music = 'none'; st.songName = ''; }
     if (stops.length < 2) stops = PRESETS[0][1].map(n => stop(byName(n))); keepOnly([...stops.flatMap(s => s.photos.map(p => p.id)), 'song'], id => id.startsWith('photo-')).catch(() => { });
-    drawStops(); sync(); commit();
+    drawStops(); sync(); commit(); const kept = () => ({ ...st, stops: stops.filter(s => s.city).map(s => ({ n: s.city.name, c: s.city.country, mode: s.mode, photos: s.photos.map(p => p.id) })) }); filled(kept()); bar(kept);
   } catch (e) { $('load').textContent = /WebGL/i.test(e.message) ? 'This browser could not start 3D graphics (WebGL). Turn on hardware acceleration and reload.' : `The globe could not load: ${e.message}. Reload to try again.`; console.error(e); }
 }
 start();

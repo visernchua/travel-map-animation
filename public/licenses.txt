@@ -2119,6 +2119,9 @@ Anyone may use and change these lines and shapes, but must credit OpenStreetMap 
 changed data under the same licence. Roads were traced with OSRM (https://project-osrm.org/).
 More: https://www.openstreetmap.org/copyright
 
+The clips on the front page (/clips) were recorded with this app. Those of Trek, Door to door
+and World marathons show this map data and the heights below.
+
 HEIGHTS
 Most come from Terrain Tiles (https://registry.opendata.aws/terrain-tiles/), which holds:
 - SRTM, GMTED2010 and 3DEP: courtesy of the U.S. Geological Survey.

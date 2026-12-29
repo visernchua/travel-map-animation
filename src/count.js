@@ -3,7 +3,7 @@
 const built = typeof __COUNT_VISITS__ !== 'undefined' && __COUNT_VISITS__;
 /** Is this site counting at all? The page says so when it is. */
 export const counting = built;
-export const pageOf = path => path.split('/')[1] || 'trip';
+export const pageOf = path => path.split('/')[1] || 'front';
 /** Which counts one page load adds. A reload or the back button adds none; a visit is an arrival from anywhere else. */
 export const arrival = (type, from, origin) => type === 'reload' || type === 'back_forward' ? [] : from && from.startsWith(origin + '/') ? ['open'] : ['visit', 'open'];
 export function count(what) {

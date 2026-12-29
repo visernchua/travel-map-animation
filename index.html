@@ -4,127 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VS Travel Animation</title>
-<meta name="description" content="Turn your trips into animated map videos: fly, take the train, drive or sail between cities, add your photos and music, and export an MP4. Everything stays on your device.">
+<meta name="description" content="Turn your trips, treks and races into animated map videos. Eleven kinds, free, in your browser.">
 <meta property="og:title" content="VS Travel Animation">
-<meta property="og:description" content="Turn your trips into animated map videos: one trip, a whole year, two people meeting, the story of a life, or every country you have been to.">
+<meta property="og:description" content="Turn your trips, treks and races into animated map videos. Eleven kinds, free, in your browser.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f2a91f">
+<meta name="theme-color" content="#fbf4e2">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/front/style.css">
 </head>
-<body>
+<body class="front">
 <header>
-  <h1 class="brand">VS Travel Animation</h1>
-  <nav aria-label="Kinds of video">
-    <a href="/" aria-current="page">One trip</a>
-    <a href="/door/">Door to door</a>
-    <a href="/trek/">Trek</a>
-    <a href="/year/">Year in travel</a>
-    <a href="/meet/">Two paths meet</a>
-    <a href="/homecoming/">Homecoming</a>
-    <a href="/life/">Life map</a>
-    <a href="/world/">Fill the world</a>
-    <a href="/explorer/">Explorer map</a>
-    <a href="/marathons/">World marathons</a>
-    <a href="/malaysia/">Malaysian races</a>
+  <a class="brand" href="/" aria-current="page">VS Travel Animation</a>
+  <nav aria-label="Main">
+    <a href="/" aria-current="page">All videos</a>
+    <a href="/my-trips/">My trips</a>
   </nav>
   <a class="repo" href="https://github.com/visernchua/travel-map-animation" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
 </header>
-<main>
-  <section class="stage" aria-label="Video preview">
-    <div class="box">
-      <canvas id="view" role="img" aria-label="Preview of the travel animation"></canvas>
-      <p id="load" role="status">Loading the globe</p>
-    </div>
-    <div class="player">
-      <button id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4l13 8-13 8z"/></svg></button>
-      <label class="sr" for="seek">Position in the video</label>
-      <input id="seek" type="range" min="0" max="1000" value="0" step="1">
-      <output id="clock" for="seek">0.0 / 12.0 s</output>
-    </div>
+<main class="wall" id="wall">
+  <section class="hello">
+    <h1>Turn your trips into map videos</h1>
+    <p>Pick a kind, fill it in, and save it as a video. It’s free, and nothing you enter leaves your browser.</p>
+    <div class="want"><span id="wantL">What do you want to show?</span><div id="groups" role="group" aria-labelledby="wantL"></div></div>
+    <button type="button" id="pause">Pause the clips</button>
   </section>
-
-  <form class="panel" id="form" autocomplete="off">
-    <fieldset class="route">
-      <legend>Route</legend>
-      <ol id="stops"></ol>
-      <div class="row">
-        <button type="button" id="add">Add a stop</button>
-        <button type="button" id="flip">Reverse</button>
-      </div>
-      <p class="hint" id="routeInfo" role="status">Search by city or airport code</p>
-      <p class="hint warn" id="routeWarn" role="status"></p>
-      <div class="chips" id="presets" role="group" aria-label="Example routes"></div>
-      <input type="file" id="pick" accept="image/*" multiple hidden aria-label="Choose photos">
-    </fieldset>
-
-    <fieldset>
-      <legend>Look</legend>
-      <div class="looks" id="looks" role="group" aria-label="Look"></div>
-      <label for="title">Title on the video</label>
-      <input id="title" type="text" maxlength="60" placeholder="Leave empty for no title">
-      <div class="checks">
-        <label><input type="checkbox" id="showTitle" checked> Title</label>
-        <label><input type="checkbox" id="distance" checked> Distance</label>
-        <label><input type="checkbox" id="names" checked> City names</label>
-        <label><input type="checkbox" id="flags" checked> Country flags</label>
-        <label><input type="checkbox" id="clouds" checked> Clouds</label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Shot</legend>
-      <span class="lab" id="aspL">Frame</span>
-      <div class="seg" id="aspect" role="radiogroup" aria-labelledby="aspL"></div>
-      <span class="lab" id="camL">Camera</span>
-      <div class="seg" id="camera" role="radiogroup" aria-labelledby="camL"></div>
-      <label for="len">Length <output id="lenOut" for="len">12 s</output></label>
-      <input id="len" type="range" min="6" max="240" step="1" value="12">
-    </fieldset>
-
-    <fieldset>
-      <legend>Sound</legend>
-      <label for="music">Music</label>
-      <select id="music"></select>
-      <input type="file" id="song" accept="audio/*" hidden aria-label="Choose a music file">
-      <p class="hint" id="songInfo" role="status"></p>
-      <div id="fromBox" hidden><label for="musicStart">Start the music at <output id="musicStartOut" for="musicStart">0:00</output></label><input id="musicStart" type="range" min="0" max="100" step="1" value="0"></div>
-      <label for="musicVol">Music volume <output id="musicVolOut" for="musicVol">50%</output></label>
-      <input id="musicVol" type="range" min="0" max="100" step="5" value="50">
-      <label for="travelVol">Travel sounds <output id="travelVolOut" for="travelVol">70%</output></label>
-      <input id="travelVol" type="range" min="0" max="100" step="5" value="70">
-    </fieldset>
-
-    <fieldset class="export">
-      <legend>Export</legend>
-      <div class="pair">
-        <div><label for="res">Size</label><select id="res"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="2160">4K</option></select></div>
-        <div><label for="fps">Frame rate</label><select id="fps"><option>30</option><option>60</option></select></div>
-      </div>
-      <label class="card"><input type="checkbox" id="endCard" checked> End card: “Made with VS Travel Animation”</label>
-      <button type="button" id="export" class="go" disabled>Export MP4</button>
-      <p class="hint" id="exportInfo" role="status"></p>
-      <p class="hint">Your photos, music and video stay on this device.</p>
-      <p class="hint" id="counted" hidden>This site counts visits and finished videos, but never who you are or what is in them.</p>
-      <p class="hint"><a href="/licenses.txt">Credits and licences</a></p>
-    </fieldset>
-  </form>
+  <section class="yours" id="yours" aria-labelledby="yoursT">
+    <canvas id="map" role="img" aria-label="Map of your trips"></canvas>
+    <div class="about"><h2 id="yoursT">My trips</h2><p id="yoursText"></p><p class="note" id="yoursNote" hidden></p><a class="go" id="yoursGo" href="/my-trips/">Open My trips</a></div>
+  </section>
 </main>
-
-<dialog id="done" aria-labelledby="doneT">
-  <h2 id="doneT">Rendering your video</h2>
-  <div id="working">
-    <progress id="prog" max="1" value="0" aria-label="Export progress"></progress>
-    <p id="progText" role="status">Preparing</p>
-    <button type="button" id="cancel">Cancel</button>
-  </div>
-  <div id="ready" hidden>
-    <video id="clip" controls playsinline></video>
-    <p id="clipInfo"></p>
-    <p id="saveInfo" role="status"></p>
-    <div class="row"><button type="button" id="save" class="go">Save video</button><button type="button" id="share" hidden>Share</button><button type="button" id="close">Close</button></div>
-  </div>
-</dialog>
-<script type="module" src="/src/main.js"></script>
+<footer><p>Made for sharing: wide, tall or square, up to 4K, with travel sounds and music.</p><p>The clips of Trek, Door to door and World marathons show map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. <a href="/data/sources.txt">All sources</a>, <a href="/licenses.txt">credits and licences</a>.</p></footer>
+<script type="module" src="/src/front/app.js"></script>
 </body>
 </html>

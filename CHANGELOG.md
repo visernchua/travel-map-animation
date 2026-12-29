@@ -2,6 +2,18 @@
 
 What changed in each version. Versions follow [Semantic Versioning](https://semver.org/): fixes raise the last number, new features the middle one, and big steps, or changes that need action from people running their own copy, raise the first.
 
+## 4.0.0 (2026-12-29)
+
+One app instead of eleven separate pages.
+
+- **A new front page** shows all eleven kinds of video as playing clips. Choose what you want to show, such as a trip, a year, people or a race, and it points out the kinds that suit.
+- **My trips:** enter your trips, homes and people once, and use them in nine of the eleven kinds. Type trips as plain lines, such as "21 Mar 2026 fly to Tokyo then train to Osaka", and paste several at once. Everything appears on a flat map.
+- What you had already entered in Year in travel, Life map and Homecoming is brought into My trips the first time you open it. Trips in One trip and Explorer map have no dates, so they stay on their own pages.
+- Your own changes to a video are kept. If you do replace one from My trips, you can put your version back, photos included.
+- One trip has moved from `/` to `/trip/`. The other addresses are the same, and everything you saved still opens.
+
+If you run your own copy, there is nothing to change: get the new code and run `npm run deploy`. If you have linked straight to One trip, change the link to `/trip/`.
+
 ## 3.1.0 (2026-12-29)
 
 - **Homecoming**, a new kind of video: a family sets off from different cities and arrives at one home. A chalk outline waits outside the front door for everyone still on the way, and their shoes land in it as they arrive. When they are all there, the door opens.

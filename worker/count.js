@@ -1,7 +1,7 @@
 /* The visit count: one running total for each day, page and thing that happened, such as "29 December, Life map, video made: 12".
    It never sees or keeps who someone is: no address, cookie, browser, country or time of day, and nothing from their trip.
    It runs only for /count, and only when COUNT_VISITS is on (see README.md). Everything else on the site is a plain file. */
-export const PAGES = ['trip', 'door', 'trek', 'year', 'meet', 'homecoming', 'life', 'world', 'explorer', 'marathons', 'malaysia'];
+export const PAGES = ['front', 'my-trips', 'trip', 'door', 'trek', 'year', 'meet', 'homecoming', 'life', 'world', 'explorer', 'marathons', 'malaysia'];
 /** visit: someone arrived from elsewhere. open: a page was opened. made: a video finished. saved, shared: its buttons were pressed. */
 export const THINGS = ['visit', 'open', 'made', 'saved', 'shared'];
 const TABLE = 'CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, page TEXT NOT NULL, what TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, page, what)) WITHOUT ROWID';

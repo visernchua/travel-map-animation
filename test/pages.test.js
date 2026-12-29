@@ -11,13 +11,10 @@ const file = f => new URL('../' + f, import.meta.url), read = f => readFileSync(
 const cities = indexCities(JSON.parse(read('public/cities.json'))), C = (n, k) => cities.find(c => c.name === n && (!k || c.country === k)), KL = C('Kuala Lumpur');
 
 describe('the pages', () => {
-  const PAGES = ['', 'door/', 'trek/', 'year/', 'meet/', 'homecoming/', 'life/', 'world/', 'explorer/', 'marathons/', 'malaysia/'], html = Object.fromEntries(PAGES.map(p => [p, read(p + 'index.html')])), nav = p => html[p].match(/<nav[\s\S]*<\/nav>/)[0];
-  test('all carry the name and the same menu, with themselves marked', () => {
-    for (const p of PAGES) {
-      assert.match(html[p], /<title>[^<]*VS Travel Animation<\/title>/); assert.equal(nav(p).replace(' aria-current="page"', ''), nav('').replace(' aria-current="page"', ''), p);
-      assert.ok(nav(p).includes(`href="/${p}" aria-current="page"`), p); assert.equal(html[p].match(/<h1/g).length, 1, p);
-    }
-  });
+  const VIDEOS = ['trip/', 'door/', 'trek/', 'year/', 'meet/', 'homecoming/', 'life/', 'world/', 'explorer/', 'marathons/', 'malaysia/'], PAGES = ['', 'my-trips/', ...VIDEOS], html = Object.fromEntries(PAGES.map(p => [p, read(p + 'index.html')])), nav = p => html[p].match(/<nav[\s\S]*<\/nav>/)[0];
+  test('all carry the name and the same menu', () => { for (const p of PAGES) { assert.match(html[p], /<title>[^<]*VS Travel Animation<\/title>/); assert.equal(nav(p).replace(' aria-current="page"', ''), nav('').replace(' aria-current="page"', ''), p); assert.equal(html[p].match(/<h1/g).length, 1, p); } });
+  test('mark themselves in the menu, if they are in it', () => { for (const p of ['', 'my-trips/']) assert.ok(nav(p).includes(`href="/${p}" aria-current="page"`), p); for (const p of VIDEOS) assert.ok(!nav(p).includes('aria-current'), p); });
+  test('have a line of their own for search engines', () => { const said = PAGES.map(p => html[p].match(/name="description" content="([^"]+)"/)[1]); assert.equal(new Set(said).size, PAGES.length); });
   test('are all built, and load only files that exist here', () => {
     const config = read('vite.config.js'); for (const p of PAGES) { assert.ok(config.includes(`"${p}"`), `${p} is not in vite.config.js`); for (const [, f] of html[p].matchAll(/(?:src|href)="\/(src\/[^"]+)"/g)) assert.ok(existsSync(file(f)), f); assert.doesNotMatch(html[p], /<script(?![^>]*src=)|<(?:script|link|img)[^>]*(?:src|href)="https?:/, `${p}: the security rules block inline scripts and other sites`); }
   });
