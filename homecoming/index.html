@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homecoming | VS Travel Animation</title>
+<meta name="description" content="Turn a family reunion into a video: everyone sets off from a different city, and their shoes gather outside the door as they arrive home. For Chinese New Year, Hari Raya, Deepavali, Christmas or any day.">
+<meta property="og:title" content="Homecoming">
+<meta property="og:description" content="Turn a family reunion into a video: everyone sets off from a different city, and their shoes gather outside the door as they arrive home. For Chinese New Year, Hari Raya, Deepavali, Christmas or any day.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffbd59">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/homecoming/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">VS Travel Animation</a>
+  <nav aria-label="Kinds of video">
+    <a href="/">One trip</a>
+    <a href="/door/">Door to door</a>
+    <a href="/trek/">Trek</a>
+    <a href="/year/">Year in travel</a>
+    <a href="/meet/">Two paths meet</a>
+    <a href="/homecoming/" aria-current="page">Homecoming</a>
+    <a href="/life/">Life map</a>
+    <a href="/world/">Fill the world</a>
+    <a href="/explorer/">Explorer map</a>
+    <a href="/marathons/">World marathons</a>
+    <a href="/malaysia/">Malaysian races</a>
+  </nav>
+  <a class="repo" href="https://github.com/visernchua/travel-map-animation" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
+</header>
+<main>
+  <section class="stage" aria-label="Video preview"></section>
+  <form class="panel" id="form" autocomplete="off">
+    <div class="lead"><h1>Homecoming</h1><p>A family travels home from different cities, and their shoes gather outside the door.</p></div>
+    <fieldset>
+      <legend>Occasion</legend><div id="occasions" role="radiogroup" aria-label="Occasion"></div></fieldset>
+    <fieldset>
+      <legend>Home</legend>
+      <div id="homeBox"></div>
+      <div class="res"><div><label for="resName">Already there</label><input id="resName" type="text" maxlength="28" placeholder="For example, Mum and Dad"></div><div id="resBox"></div></div>
+    </fieldset>
+    <fieldset>
+      <legend>Who is coming</legend>
+      <div class="intro"><span id="sample"></span><button type="button" id="mine">Start with my family</button><button type="button" id="back" hidden>Show the example</button></div>
+      <ol id="people"></ol>
+      <div class="row"><button type="button" id="add">Add someone</button><button type="button" id="sort">Furthest first</button></div>
+      <p class="hint" id="info" role="status"></p>
+      <span class="lab" id="arriveL">They arrive</span><div class="seg" id="arrive" role="radiogroup" aria-labelledby="arriveL"></div>
+      <p class="hint">One by one follows the order of the list. The view closes in best when the people furthest away arrive first.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Words on the doormat</legend>
+      <label for="title">Title at the start</label><input id="title" type="text" maxlength="48" placeholder="Leave empty for no title">
+      <label for="date">Date <small>optional</small></label><input id="date" type="date">
+      <label for="closing">When everyone is there</label><input id="closing" type="text" maxlength="48" placeholder="For example, Everyone’s home">
+      <label for="line">Line below it</label><input id="line" type="text" maxlength="60" placeholder="For example, a greeting">
+    </fieldset>
+    <fieldset>
+      <legend>Show in the video</legend><div class="checks two" id="checks"></div><span class="lab" id="unitL">Distances in</span><div class="seg" id="units" role="radiogroup" aria-labelledby="unitL"></div></fieldset>
+    <div id="common"></div>
+    <div id="undoBar" role="status" hidden><span id="undoText"></span><button type="button" id="undo">Undo</button></div>
+  </form>
+</main>
+<script type="module" src="/src/homecoming/app.js"></script>
+</body>
+</html>

@@ -29,7 +29,7 @@ describe('visit count', () => {
     assert.deepEqual(arrival('navigate', '', SITE), ['visit', 'open']); assert.deepEqual(arrival('navigate', 'https://www.google.com/', SITE), ['visit', 'open']); assert.deepEqual(arrival('navigate', SITE + '/year/', SITE), ['open']);
     assert.deepEqual(arrival('navigate', SITE + '.evil.example/', SITE), ['visit', 'open']); assert.deepEqual(arrival('reload', '', SITE), []); assert.deepEqual(arrival('back_forward', '', SITE), []);
   });
-  test('every page of the site has a name the counter knows', () => { for (const p of ['/', '/door/', '/trek/', '/year/', '/meet/', '/life/', '/world/', '/explorer/', '/marathons/', '/malaysia/']) assert.ok(PAGES.includes(pageOf(p)), p); });
+  test('every page of the site has a name the counter knows', () => { for (const p of ['/', '/door/', '/trek/', '/year/', '/meet/', '/homecoming/', '/life/', '/world/', '/explorer/', '/marathons/', '/malaysia/']) assert.ok(PAGES.includes(pageOf(p)), p); });
   test('the report has a line for every page', () => { const text = report(PAGES.map((page, i) => ({ day: '2026-12-29', page, what: 'made', n: 101 + i })), 7); PAGES.forEach((p, i) => assert.match(text, new RegExp(`\\D${101 + i}\\D`), p)); });
   test('the pages send nothing but the page and what happened', () => {
     const s = readFileSync(new URL('../src/count.js', import.meta.url), 'utf8'); assert.equal(s.match(/sendBeacon\(/g).length, 1); assert.ok(s.includes('new URLSearchParams({ page: pageOf(location.pathname), what })'));

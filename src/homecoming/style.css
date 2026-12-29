@@ -1,0 +1,29 @@
+@import '@fontsource/baloo-2/600.css';@import '@fontsource/baloo-2/700.css';@import '@fontsource/baloo-2/800.css';@import '@fontsource/shrikhand/400.css';
+/* Homecoming: the people, their shoes and the occasions */
+:root{--panel:light-dark(#fffdf8,#22130f);--ink:light-dark(#2c1410,#fbeee0);--soft:light-dark(#74574d,#cbaea0);--line:light-dark(#e3d3c4,#51352c);--field:light-dark(#fff,#180c09);--go:#b5162c;--mark:light-dark(#b5162c,#ff9a7f);--stage:#ffbd59;--stageInk:#35060f}
+legend,h2{font-family:"Baloo 2","Barlow Condensed",sans-serif}legend{font-weight:700;font-size:22px}h2{font-weight:800}
+input[type=range]{--rail:light-dark(#a58f84,#86685c)}
+#occasions{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
+#occasions button{padding:0 0 7px;overflow:hidden;font-size:14.500px;line-height:1.2;border-radius:8px}
+#occasions .art,#occasions svg{display:block;width:100%}#occasions svg{height:56px;margin-bottom:7px}
+#occasions button[aria-checked=true]{border-color:var(--mark);box-shadow:0 0 0 2px var(--mark)}
+.intro{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;font-size:15px;color:var(--soft)}.intro span{flex:1 1 130px}.intro span:empty{display:none}.intro button{color:var(--ink)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.res label{margin-bottom:6px}
+.step{display:grid;grid-template-columns:44px 30px 44px;align-items:center;text-align:center}.step span{grid-column:1/-1;font-weight:500;font-size:15px;text-align:left;margin-bottom:6px}.step button{padding:0;font-size:20px}
+.steps{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:14px}
+#people{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#people>li{border:1px solid var(--line);border-radius:10px}#people>li.open{border-color:var(--mark)}
+.sum{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 14px 6px 10px;border:0;text-align:left}
+.sum b{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.sum small{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--soft);line-height:1.3}.sum .flag{width:20px;height:15px}.sum .n{font-size:14px;color:var(--soft);white-space:nowrap}
+.edit{padding:0 12px 14px}
+.nameRow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px}.nameRow label{margin-top:6px}
+input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--field);cursor:pointer}
+.shoes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.shoes button{display:grid;place-items:center;height:52px;padding:0}.shoes button[aria-checked=true]{border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark)}.shoes canvas,.sum canvas{display:block}
+.route{list-style:none;margin:0;padding:0}.route li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;column-gap:8px;padding:4px 0;position:relative}.route li.stop{grid-template-columns:44px minmax(0,1fr) 44px}
+.route li:not(:last-child)::before{content:"";position:absolute;left:21px;top:28px;height:44px;border-left:2px dashed var(--soft)}.route .dot{z-index:1}.route .plus{justify-self:center;width:8px;height:8px;border-radius:50%;background:var(--soft);z-index:1}
+.route .via{display:flex;align-items:center;gap:9px;padding-left:11px;font-weight:500}.route .goal{font-weight:600;padding-left:12px}.route .x{width:44px;margin:0}
+.row button svg{width:18px;height:18px;fill:currentColor;vertical-align:-4px;margin-right:4px}.edit .row button{font-size:15px;padding:0 8px}
+.checks.two{grid-template-columns:1fr 1fr;margin-top:0;column-gap:12px}.checks label{line-height:1.2}
+label small{font-size:14px;font-weight:400;color:var(--soft)}
+#undoBar{position:sticky;bottom:10px;z-index:8;display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:8px 8px 8px 16px;border-radius:8px;background:var(--ink);color:var(--panel);font-weight:500;grid-column:1/-1}#undoBar span{flex:1}#undoBar button{border-color:currentColor}
+.panel ::placeholder{color:var(--soft);opacity:1}

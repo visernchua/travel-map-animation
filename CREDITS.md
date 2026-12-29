@@ -13,6 +13,7 @@ This project's own code is under the [MIT licence](LICENSE). It is built on the 
 | GitHub icon | [Octicons](https://github.com/primer/octicons) | MIT |
 | Lettering on every page | [Barlow and Barlow Condensed](https://github.com/jpt/barlow), packaged by [Fontsource](https://fontsource.org/) | SIL Open Font License 1.1 |
 | Lettering on Two paths meet | [Archivo](https://fonts.google.com/specimen/Archivo), packaged by Fontsource | SIL Open Font License 1.1 |
+| Lettering on Homecoming | [Shrikhand](https://fonts.google.com/specimen/Shrikhand) and [Baloo 2](https://fonts.google.com/specimen/Baloo+2), packaged by Fontsource | SIL Open Font License 1.1 |
 | Lettering on Life map | [Caprasimo](https://fonts.google.com/specimen/Caprasimo) and [Shantell Sans](https://fonts.google.com/specimen/Shantell+Sans), packaged by Fontsource | SIL Open Font License 1.1 |
 | Trails, roads, railways, race courses and city maps on the trek, trip and race pages | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright); roads traced with [OSRM](https://project-osrm.org/) | [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Heights on the same pages | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) and [Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) | Free to use with credit; each source is named in [public/data/sources.txt](public/data/sources.txt) |
@@ -40,4 +41,4 @@ The mountains, rivers and deserts on Explorer map were placed by hand from gener
 
 All of these are used unmodified.
 
-The music, travel sounds, vehicles, globe styling, drawn map and example postcards were made for this project and are covered by its MIT licence.
+The music, travel sounds, vehicles, globe styling, drawn map, example postcards, and the tiles, shoes and cat on Homecoming were made for this project and are covered by its MIT licence.

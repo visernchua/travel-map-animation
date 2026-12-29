@@ -2,6 +2,14 @@
 
 What changed in each version. Versions follow [Semantic Versioning](https://semver.org/): fixes raise the last number, new features the middle one, and big steps, or changes that need action from people running their own copy, raise the first.
 
+## 3.1.0 (2026-12-29)
+
+- **Homecoming**, a new kind of video: a family sets off from different cities and arrives at one home. A chalk outline waits outside the front door for everyone still on the way, and their shoes land in it as they arrive. When they are all there, the door opens.
+- Choose Chinese New Year, Hari Raya, Deepavali, Christmas or any day. Each has its own colours, things on the floor and words to start from.
+- Add up to 8 groups with adults and children, their own shoes and stops on the way, arriving one by one or all together.
+
+If you run your own copy, there is nothing to change: get the new code and run `npm run deploy`.
+
 ## 3.0.0 (2026-12-29)
 
 Four new kinds of video, for treks, whole trips and races. What you made in earlier versions still opens.

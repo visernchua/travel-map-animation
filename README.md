@@ -4,9 +4,9 @@ Turn your trips, treks and races into animated map videos. Fly, take the train, 
 
 **[Try the live demo](https://travel-map-animation.vs-ai-tech.com/)**
 
-[![Nine frames from nine kinds of video: a trip on a yellow globe, a year of coloured routes, two travellers 7,035 km apart, a photo of a harbour beside a red door, North America filled with flags, an old map with a steam train, a hiker climbing a green mountain, a train crossing the Alps, and a runner on a 3D map of London](docs/preview.jpg)](https://travel-map-animation.vs-ai-tech.com/)
+[![Twelve frames from eleven kinds of video: a trip on a yellow globe, a train crossing the Alps, a hiker climbing a green mountain, a year of coloured routes, two travellers 7,035 km apart, shoes waiting on a porch below a red globe, a photo of a harbour beside a red door, North America filled with flags, an old map with a steam train, a runner on a 3D map of London, a map of Malaysia with a race bib, and a doormat that says Everyone’s home](docs/preview.jpg)](https://travel-map-animation.vs-ai-tech.com/)
 
-## Ten kinds of video
+## Eleven kinds of video
 
 | Page | What it shows |
 | --- | --- |
@@ -15,6 +15,7 @@ Turn your trips, treks and races into animated map videos. Fly, take the train, 
 | **Trek** | Twelve famous treks on 3D models of the real mountains, such as Everest Base Camp, the Tour du Mont Blanc, the Camino, Kinabalu and Fuji |
 | **Year in travel** | Every trip of a year in date order, with a colour for each month and your totals at the end |
 | **Two paths meet** | Two people setting off from different cities and arriving together, as the distance between them counts down to zero |
+| **Homecoming** | A family coming home from different cities, as their shoes gather outside the front door. For Chinese New Year, Hari Raya, Deepavali, Christmas or any day |
 | **Life map** | The places someone has lived, with the years counting up and photos at each home |
 | **Fill the world** | Every country you have been to filling with its own flag, beside a count out of 195 |
 | **Explorer map** | One trip on a hand-drawn expedition map, with a red line that grows as you travel |
@@ -119,7 +120,7 @@ This starts the app on your computer and prints its address. It reloads as you e
 | File | What it does |
 | --- | --- |
 | `index.html`, `src/main.js`, `src/film.js` | One trip: the page, and its film |
-| `door/`, `trek/`, `year/`, `meet/`, `life/`, `world/`, `explorer/` | One page each, with its code in the folder of the same name in `src/`: `app.js` is the fields, `film.js` is the film |
+| `door/`, `trek/`, `year/`, `meet/`, `homecoming/`, `life/`, `world/`, `explorer/` | One page each, with its code in the folder of the same name in `src/`: `app.js` is the fields, `film.js` is the film |
 | `marathons/`, `malaysia/` | The two race pages, which share `src/race/` |
 | `src/trek/ground.js` | The 3D ground used by the trek, trip and race pages |
 | `public/data/` | Trails, heights, city maps and race lists. `sources.txt` says where they come from |
