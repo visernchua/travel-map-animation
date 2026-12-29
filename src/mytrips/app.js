@@ -1,4 +1,5 @@
 /* My trips: the fields. Everything is kept by ../library.js; this page only edits it. */
+import { counting } from '../count.js';
 import { cityBox, modeBox } from '../fields.js';
 import { KINDS } from '../kinds.js';
 import { blank, byDate, countries, homeOn, lengthOf, newId, places, route, same, slim, status, titleOf } from '../library.js';
@@ -76,6 +77,6 @@ function people() {
 $('personAdd').onclick = () => { touched(); const p = { id: newId(), name: '', city: null, adults: 1, kids: 0 }; L.people.push(p); people(); commit(); $('pn-' + p.id).focus(); };
 function all() { you(); trips(); earlier(); people(); $('quick').oninput(); commit(); }
 
-$('form').onsubmit = e => e.preventDefault();
+$('counted').hidden = !counting; $('form').onsubmit = e => e.preventDefault();
 try { const [rows, world] = await loadData(w => { $('load').textContent = w; }); S.cities = indexCities(rows); L = openTrips(S.byName); map = flatMap($('map'), world); $('load').textContent = ''; all(); if (location.hash === '#own' && L.example) $('own').click(); } catch (e) { $('load').textContent = `The map could not load: ${e.message}. Reload to try again.`; console.error(e); }
 if (import.meta.env?.DEV) globalThis.lib = () => L;

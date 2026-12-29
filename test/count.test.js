@@ -30,6 +30,15 @@ describe('visit count', () => {
     assert.deepEqual(arrival('navigate', SITE + '.evil.example/', SITE), ['visit', 'open']); assert.deepEqual(arrival('reload', '', SITE), []); assert.deepEqual(arrival('back_forward', '', SITE), []);
   });
   test('every page of the site has a name the counter knows', () => { for (const p of ['/', '/my-trips/', '/trip/', '/door/', '/trek/', '/year/', '/meet/', '/homecoming/', '/life/', '/world/', '/explorer/', '/marathons/', '/malaysia/']) assert.ok(PAGES.includes(pageOf(p)), p); });
+  test('every page loads the counter, and says that it counts', () => {
+    const text = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), folder = f => f.slice(0, f.lastIndexOf('/') + 1);
+    for (const page of PAGES) {
+      const html = text(page === 'front' ? 'index.html' : `${page}/index.html`), files = [...html.matchAll(/<script type="module" src="\/([^"]+)"/g)].map(m => m[1]); assert.ok(files.length, page);
+      for (const f of files) for (const [, to] of text(f).matchAll(/(?:from|import)\s*\(?\s*'(\.[^']+\.js)'/g)) { const at = new URL(to, `file:///${folder(f)}`).pathname.slice(1); if (!files.includes(at)) files.push(at); } // grows as it goes, until every file the page loads is in it
+      assert.ok(files.includes('src/count.js'), `${page} does not load the counter`); assert.ok([html, ...files.map(text)].some(s => s.includes('This site counts visits')), `${page} does not say that it counts`);
+      if (html.includes('id="counted"')) assert.ok(files.some(f => text(f).includes("$('counted').hidden = !counting")), `${page} never shows that it counts`);
+    }
+  });
   test('the report has a line for every page', () => { const text = report(PAGES.map((page, i) => ({ day: '2026-12-29', page, what: 'made', n: 101 + i })), 7); PAGES.forEach((p, i) => assert.match(text, new RegExp(`\\D${101 + i}\\D`), p)); });
   test('the pages send nothing but the page and what happened', () => {
     const s = readFileSync(new URL('../src/count.js', import.meta.url), 'utf8'); assert.equal(s.match(/sendBeacon\(/g).length, 1); assert.ok(s.includes('new URLSearchParams({ page: pageOf(location.pathname), what })'));

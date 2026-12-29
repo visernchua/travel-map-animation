@@ -1,4 +1,5 @@
 /* The front page: every kind of video as a playing clip, and My trips drawn on a map. */
+import { counting } from '../count.js';
 import { GROUPS, KINDS } from '../kinds.js';
 import { countries, lengthOf, route, status } from '../library.js';
 import { load, open } from '../mine.js';
@@ -7,6 +8,7 @@ import { flatMap } from '../flatmap.js';
 import { indexCities } from '../places.js';
 
 let L = load(), paused = still, group = ''; const wall = $('wall'), tiles = new Map(), seen = new Set(), many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`;
+$('counted').hidden = !counting;
 KINDS.forEach((k, i) => {
   const v = el('video', { muted: true, loop: true, playsInline: true, preload: 'none', poster: `/clips/${k.id}.jpg`, tabIndex: -1, 'aria-hidden': 'true' }); v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.dataset.src = `/clips/${k.id}.mp4`; const yours = el('span', { className: 'ready', hidden: true }), a = el('a', { className: `kind ${k.id}`, href: `/${k.id}/#mine` }, v, el('span', { className: 'words' }, el('strong', { textContent: k.name }), el('span', { textContent: k.text })), yours);
   a.style.setProperty('--ground', k.ground); a.style.setProperty('--ink', k.ink); a.dataset.group = k.group; tiles.set(k.id, { k, a, v, yours }); if (!i) $('yours').before(a); else wall.append(a);

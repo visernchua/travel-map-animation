@@ -2,6 +2,10 @@
 
 What changed in each version. Versions follow [Semantic Versioning](https://semver.org/): fixes raise the last number, new features the middle one, and big steps, or changes that need action from people running their own copy, raise the first.
 
+## 4.0.1 (2026-12-29)
+
+- If you run your own copy with `COUNT_VISITS` on: the front page and My trips now count visits and say so, like every other page. In 4.0.0 they did neither, so people who arrived at the front page are missing from that version's visits.
+
 ## 4.0.0 (2026-12-29)
 
 One app instead of eleven separate pages.
