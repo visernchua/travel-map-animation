@@ -1,6 +1,6 @@
 {
   "name": "vs-travel-animation",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "private": true,
   "type": "module",
   "description": "Turn your trips into animated map videos, in the browser.",
